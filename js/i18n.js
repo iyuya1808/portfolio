@@ -75,7 +75,8 @@
       app: 'Apps', infra: 'Infra', growth: 'Growth', other: 'Also', otherValue: 'Video editing, drone piloting'
     },
     contact: {
-      title: 'The next idea', lead: 'Want to make something together, talk about work, or just chat? Email me or find me on X.',
+      title: 'The next idea', lead: 'For project or work inquiries, use the contact form or find me on X.',
+      form: 'Contact form',
       biz: 'I also build websites for businesses. <a href="https://technophere.com/web-production/" target="_blank" rel="noopener noreferrer">About the service</a>'
     },
     footer: { copy: '© 2026 Yuya Itonaga / Technophere Inc.' }
