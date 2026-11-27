@@ -373,6 +373,7 @@ h2 {
 .tools__list dd { color: rgb(255 255 255 / .85); }
 
 .contact { min-height: 100svh; display: flex; align-items: center; }
+.contact .bleed { pointer-events: none; }
 .contact .bleed .drift { top: -11%; height: 122%; }
 .contact .bleed::after { background: linear-gradient(to top, rgb(21 30 54 / .95) 10%, rgb(21 30 54 / .55)); }
 .contact__glow {
