@@ -4,11 +4,11 @@
    ============================================================ */
 (function () {
   var EN = {
-    meta: { description: 'Portfolio of Yuya Itonaga, third-year engineering student at Keio University and head of Technophere Inc. Started writing game guides in junior high; the media he runs has passed 19.6 million page views. Builds apps like BrawlTech, KPass and ZeroShot, and WordPress plugins.' },
+    meta: { description: 'Portfolio of Yuya Itonaga, third-year engineering student at Keio University and head of Technophere Inc. Started writing game guides in junior high; the media he runs has passed 20 million page views. Builds apps like BrawlTech, KPass and ZeroShot, and WordPress plugins.' },
     nav: { top: 'Back to top', chapters: 'Chapters', menu: 'Menu', story: 'Beginnings', works: 'Work', media: 'Game Labs', tools: 'Tools', contact: 'Contact' },
     cover: {
       statement: 'Write it, build it, ship it.',
-      sub: 'The game-guide media I started in junior high has passed 19.6 million page views. Now I build apps too.',
+      sub: 'I started writing game guides in junior high. The media I run has passed 20 million page views, and I build apps too.',
       role: 'Third-year, Faculty of Science and Technology, Keio University / Head of Technophere Inc.',
       cue: 'Scroll'
     },
@@ -44,11 +44,15 @@
       biz: { dt: 'For companies', dd: 'DX mentor at Life is Tech, helping working people bring AI and tools into their jobs' }
     },
     works: {
-      title: 'Work', lead: 'Apps available in the stores.', stack: 'Built with',
+      title: 'Work', lead: 'Apps I designed and built, and web projects I helped create.', stack: 'Built with',
       brawltech: { what: 'A strategy companion for Brawl Stars', desc: 'From match data collected by Brawl Stars Lab, it shows which brawlers are winning on the maps live right now. Win rates per map, a ban/pick helper and match analysis, all in one app. Built in Flutter for iOS and Android.' },
-      kpass: { what: 'Classes and assignments in one place for Keio students', desc: "Pulls courses, assignments and timetables from the university's K-LMS into one screen, with deadlines at a glance. Released in December 2025. Now used by more than 15% of Keio students, and rated 4.5 on the App Store." },
+      kpass: { what: 'Classes and assignments in one place for Keio students', desc: "Timetables, assignments and campus maps in one app for Keio students, with a tool to find available classrooms. On iPhone, students can import timetables and assignments from K-LMS when needed. Released in December 2025." },
       zeroshot: { what: 'A camera that shoots portrait and landscape at once', desc: 'One tap saves both a portrait and a landscape frame, and the phone picks the shot with the least blur and no closed eyes. Released in September 2026.', alt0: 'ZeroShot camera screen, capturing portrait and landscape at once', alt1: 'ZeroShot candidates screen, with the best shot picked automatically' },
       more: 'More',
+      juggly: { desc: "An iPhone app that turns free time on your calendar into suggestions to share over email or chat. Available on the App Store." },
+      dewtime: { desc: "An iPhone timer for getting ready in the morning. Finish on time to grow your aquarium." },
+      quotamenu: { desc: "Check remaining AI service quotas and reset times from the Mac menu bar." },
+      campus: { name: "Keio Campus Guide", desc: "A website covering Keio admissions, the academic calendar, campus information and student clubs." },
       mimishare: { desc: 'Rent a Disney headband for just the day of your visit. Booking to checkout built in Next.js and Stripe' },
       alg: { desc: 'A WordPress plugin that builds store links in the block editor. In the official plugin directory' },
       pfg: { desc: 'A plugin that deploys your own themes and plugins to production with one click in the admin' },
@@ -56,16 +60,20 @@
     },
     media: {
       title: 'Game Labs and numbers', lead: 'One WordPress site per game, with encyclopedias and rankings updated automatically from official APIs and game data. The core business of Technophere.',
-      totalNote: 'Total page views (August 1, 2023 to November 5, 2026)',
+      totalNote: 'Total page views (August 1, 2023 to November 29, 2026)',
       peakLabel: 'Best month, page views', peakNote: 'May 2024, all sites',
-      usersLabel: 'Best month, users', usersNote: 'May 2024, Brawl Stars Lab',
-      clicksLabel: 'Search clicks, last 28 days', clicksNote: 'game.technophere.com, 3.09M impressions',
-      note: 'Total page views: Google Analytics across 13 media sites through November 5, 2026. Monthly records and search clicks were retrieved on September 24, 2026.',
+      labsLabel: 'Active Game Labs', labsNote: 'One site per game',
+      clicksLabel: 'Search clicks, last 28 days', clicksNote: 'game.technophere.com, 5,795,573 impressions',
+      note: 'Google Analytics covers 14 sites for both total and peak monthly page views: 11 Game Labs, the Game Labs hub, the Technophere blog and App Gallery. Search clicks and impressions are from Google Search Console for November 1–28, 2026.',
       hubLink: 'Open game.technophere.com',
       labs: {
         brawlstars: 'Brawler tier list and win rates by map and mode', tsumtsum: 'Gacha news and Tsum rankings', msfs: 'Aircraft encyclopedia, add-ons and airport data',
         efootball: 'Player and manager database with a training simulator', clashroyale: 'Card encyclopedia and deck usage and win rates from the official API',
         cs: 'City-building guides and mods', nte: 'Character and disc stats and gacha schedule, auto-updated from game data',
+        prospi: "Player data and event guides",
+        monst: "Monster encyclopedia and quest guides",
+        pazudora: "Monster encyclopedia, Awoken Skills and leader multiplier rankings",
+        gta6: "Vehicle guides and in-game activities",
         blog: 'A blog on tech and everyday life', app: 'A gallery of Technophere apps and their docs'
       }
     },
