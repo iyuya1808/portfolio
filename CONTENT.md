@@ -44,13 +44,11 @@
 
 ## 数字
 
-2026-12-01 に GA4 の `screenPageViews` を再取得。期間は 2023-08-01〜2026-11-29。対象は攻略Lab 11サイト、攻略Labの総合サイト、テクログ、App Gallery の計14サイト。国・流入元の除外なし。元データとプロパティ別の集計は `.github/pv-2026-11-29.json`。
+現在の集計と対象の14プロパティは `.github/pv-current.json`。GA4 の `screenPageViews` を 2023-08-01 から集計する。対象は攻略Lab 11サイト、攻略Labの総合サイト、テクログ、App Gallery。国・流入元の除外なし。
 
-累計は **20,054,078 PV**。本文・メタ説明・共有画像では **2,000万PV突破 / passed 20 million page views** と表記。月間最高は同じ集計の 2024年5月 **1,433,841 PV**。Search Console のウェブ検索は 2026-11-01〜28 の game.technophere.com で 117,151 クリック・5,795,573 表示。
+毎月5日の日本時間9時に、Mac 上の Codex の予約から `scripts/publish-pv.sh` を実行する。前月末までの全期間を再取得し、日英の累計・月間最高・表示期間・グラフを更新する。本文とメタ説明の累計は10万PV単位で切り下げる。グラフの元データはJSONの `monthly`。共有画像の「2,000万PV突破」は到達済みの節目として使う。Search Console の指標には計測期間を併記する。
 
-累計グラフ（`.chart__area` の path）は JSON の `monthly` を古い月から積み上げる。
-
-月を足したら、累計を 1000×320 の viewBox に置き直して path を作り直す（x = i×1000/(月数−1)、y = 320 − 累計/最終累計×312）。年の目盛り（`--x`）も同じ式で直す。
+ローカルの読み取り専用GA4鍵を使う。鍵の既定パスは `~/.config/gcloud/service-accounts/technophere-analytics-ga4.json` で、`GOOGLE_APPLICATION_CREDENTIALS` で指定できる。対象が全件取得でき、日英のビルドが通ったときに別の一時チェックアウトから main へ push する。配信は既存の GitHub Actions が行う。同じ集計期間を再実行すると終了する。確認だけの場合は `node scripts/update-pv.mjs --dry-run`。
 
 ## つくったもの
 
