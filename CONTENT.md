@@ -46,7 +46,7 @@
 
 現在の集計と対象の14プロパティは `.github/pv-current.json`。GA4 の `screenPageViews` を 2023-08-01 から集計する。対象は攻略Lab 11サイト、攻略Labの総合サイト、テクログ、App Gallery。国・流入元の除外なし。
 
-毎月5日の日本時間9時に、Mac 上の Codex の予約から `scripts/publish-pv.sh` を実行する。前月末までの全期間を再取得し、日英の累計・月間最高・表示期間・グラフを更新する。本文とメタ説明の累計は10万PV単位で切り下げる。グラフの元データはJSONの `monthly`。共有画像の「2,000万PV突破」は到達済みの節目として使う。Search Console の指標には計測期間を併記する。
+PVを更新するときは、Mac 上で `scripts/publish-pv.sh` を手動実行する。前月末までの全期間を再取得し、日英の累計・月間最高・表示期間・グラフを更新する。本文とメタ説明の累計は10万PV単位で切り下げる。グラフの元データはJSONの `monthly`。共有画像の「2,000万PV突破」は到達済みの節目として使う。Search Console の指標には計測期間を併記する。
 
 ローカルの読み取り専用GA4鍵を使う。鍵の既定パスは `~/.config/gcloud/service-accounts/technophere-analytics-ga4.json` で、`GOOGLE_APPLICATION_CREDENTIALS` で指定できる。対象が全件取得でき、日英のビルドが通ったときに別の一時チェックアウトから main へ push する。配信は既存の GitHub Actions が行う。同じ集計期間を再実行すると終了する。確認だけの場合は `node scripts/update-pv.mjs --dry-run`。
 
