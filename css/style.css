@@ -16,6 +16,7 @@
   --sky-light: #67b7e7;
   --cloud-white: #f4faff;
   --header-height: 68px;
+  --plane-size: clamp(22px, 2.4vw, 34px);
   --accent: #e7af65;
   --accent-ink: #794813;
   --screen-stage: #dce5ed;
@@ -84,6 +85,7 @@ a { color: inherit; }
 }
 .cover {
   position: relative;
+  overflow: clip;
   min-height: max(580px, 100svh);
   display: grid;
   align-items: center;
@@ -125,7 +127,7 @@ a { color: inherit; }
   position: absolute;
   top: clamp(132px, 25svh, 230px);
   left: clamp(24px, 18vw, 320px);
-  width: clamp(22px, 2.4vw, 34px);
+  width: var(--plane-size);
   aspect-ratio: 8 / 5;
   pointer-events: none;
 }
@@ -134,16 +136,7 @@ a { color: inherit; }
   width: 100%;
   pointer-events: none;
   filter: drop-shadow(0 10px 12px rgb(13 47 79 / .24));
-  transform: rotate(-12deg);
-}
-.paper-plane.is-flying {
-  position: fixed;
-  z-index: 2;
-  top: 0;
-  left: 0;
-  max-width: none;
-  width: 240px;
-  transform-origin: center;
+  transform: rotate(10deg);
 }
 .work-index {
   display: grid;
@@ -388,7 +381,27 @@ a { color: inherit; }
 .timeline time, .timeline__date { color: var(--muted); font-variant-numeric: tabular-nums; }
 .timeline a { text-underline-offset: .17em; }
 .site-footer { background: var(--footer-blue); color: var(--night-text); }
-.contact { width: 100%; }
+.contact { width: 100%; overflow: clip; }
+.contact__inner { position: relative; }
+.arrival-plane {
+  position: absolute;
+  top: clamp(27px, 4.35vw, 60px);
+  left: 0;
+  width: var(--plane-size);
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .has-arrival .arrival-plane {
+    visibility: visible;
+    animation: paper-landing 980ms cubic-bezier(.18, .56, .37, 1) both;
+  }
+}
+@keyframes paper-landing {
+  0% { transform: translate(100vw, -19px) rotate(-31deg) scaleX(-1); }
+  73% { transform: translate(34px, -2px) rotate(-28deg) scaleX(-1); }
+  100% { transform: translate(0, 0) rotate(-24deg) scaleX(-1); }
+}
 .contact h2 { margin-bottom: 12px; }
 .contact p { max-width: 48em; color: var(--night-muted); }
 .contact__form {

@@ -1,84 +1,44 @@
 (() => {
-  const plane = document.querySelector('.paper-plane');
-  const perch = document.querySelector('.cover__flight');
   const cover = document.querySelector('#cover');
-  const main = document.querySelector('#main');
-  const footer = document.querySelector('.site-footer');
+  const perch = cover.querySelector('.cover__flight');
+  const plane = perch.querySelector('.paper-plane');
   const contact = document.querySelector('#contact');
-  const contactTitle = document.querySelector('#contact-title');
+  const contactTitle = contact.querySelector('h2');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!window.ResizeObserver || !reducedMotion.addEventListener) return;
+  if (!window.ResizeObserver || !window.IntersectionObserver || !reducedMotion.addEventListener) return;
 
   const clamp = (value) => Math.max(0, Math.min(1, value));
-  const mix = (start, end, progress) => start + (end - start) * progress;
-  const ease = (progress) => progress * progress * (3 - 2 * progress);
+  const radiansToDegrees = 180 / Math.PI;
+  // In the illustration, the nose sits above and to the right of its center.
+  const noseTilt = Math.atan2(47, 105) * radiansToDegrees;
 
   let frame = 0;
-  let geometry;
+  let route;
 
   function measure() {
-    const scroll = window.scrollY;
     const bounds = perch.getBoundingClientRect();
-    const height = window.innerHeight;
     const width = document.documentElement.clientWidth;
-    const contactBounds = contact.getBoundingClientRect();
-    const titleBounds = contactTitle.getBoundingClientRect();
-    const contactTop = contactBounds.top + scroll;
-    const titleTop = titleBounds.top + scroll;
-    const pageEnd = document.documentElement.scrollHeight - height;
-    const takeoffEnd = Math.min(cover.offsetHeight * .59, 480);
-    geometry = {
-      width, takeoffEnd, pageEnd, titleTop,
-      landingStart: Math.max(takeoffEnd, Math.min(contactTop - height * .8, pageEnd - 90), pageEnd - height * .52),
-      landingX: titleBounds.left + Math.max(16, bounds.width * .6),
-      landingDepth: Math.min(32, (titleTop - contactTop) * .45),
-      perch: { x: bounds.x + bounds.width / 2, y: bounds.y + scroll + bounds.height / 2, width: bounds.width },
+    route = {
+      distance: width - bounds.left + bounds.width,
+      lift: Math.min(26, width * .055),
+      duration: Math.min(cover.offsetHeight * .56, 430),
     };
-  }
-
-  function pose(x, y, width, angle, opacity, direction = 1) {
-    const scale = width / 240;
-    plane.style.transform = `translate3d(${x - 120}px, ${y - 75}px, 0) rotate(${angle}deg) scale(${direction * scale}, ${scale})`;
-    plane.style.opacity = opacity;
   }
 
   function render() {
     frame = 0;
-    if (!geometry) measure();
-    const {
-      width, takeoffEnd, landingStart, pageEnd, titleTop, landingX, landingDepth, perch: rest,
-    } = geometry;
-    const scroll = window.scrollY;
+    if (!route) measure();
 
-    if (scroll < takeoffEnd) {
-      const t = clamp(scroll / takeoffEnd);
-      const lift = Math.sin(t * Math.PI);
-      pose(
-        mix(rest.x, width * .91, t),
-        rest.y - lift * Math.min(24, rest.y * .12) - scroll * .1,
-        rest.width,
-        -12 + lift * 12,
-        1 - ease(clamp((t - .83) / .17)),
-      );
-      return;
-    }
+    const scroll = Math.max(0, window.scrollY);
+    const progress = clamp(scroll / route.duration);
+    plane.style.visibility = progress === 1 ? 'hidden' : '';
+    if (progress === 1) return;
 
-    if (scroll < landingStart) {
-      plane.style.opacity = 0;
-      return;
-    }
-
-    const t = clamp((scroll - landingStart) / Math.max(1, pageEnd - landingStart));
-    const glide = 1 - (1 - t) ** 2;
-    const landingY = titleTop - scroll - landingDepth;
-    pose(
-      mix(width + rest.width / 2, landingX, glide),
-      landingY - (1 - ease(t)) * landingDepth * .76,
-      rest.width,
-      mix(-42, -20, glide),
-      ease(clamp(t / .13)),
-      -1,
-    );
+    const glide = progress + .16 * Math.sin(Math.PI * progress);
+    const wave = Math.PI * glide;
+    const y = -route.lift * Math.sin(wave);
+    const heading = Math.atan2(-route.lift * Math.PI * Math.cos(wave), route.distance) * radiansToDegrees;
+    plane.style.transform = `translate3d(${route.distance * glide}px, ${scroll + y}px, 0) rotate(${heading + noseTilt}deg)`;
   }
 
   function schedule() {
@@ -86,11 +46,18 @@
   }
 
   function invalidate() {
-    geometry = null;
+    route = null;
     schedule();
   }
 
   const layout = new ResizeObserver(invalidate);
+  const approach = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio >= .8) {
+      contact.classList.add('has-arrival');
+    } else if (entry.rootBounds && entry.boundingClientRect.top >= entry.rootBounds.bottom) {
+      contact.classList.remove('has-arrival');
+    }
+  }, { rootMargin: '0px 0px -14% 0px', threshold: .8 });
 
   function updateMotion() {
     if (reducedMotion.matches) {
@@ -98,17 +65,19 @@
       window.removeEventListener('resize', invalidate);
       window.removeEventListener('pageshow', invalidate);
       layout.disconnect();
+      approach.disconnect();
       cancelAnimationFrame(frame);
       frame = 0;
-      plane.classList.remove('is-flying');
       plane.removeAttribute('style');
+      contact.classList.remove('has-arrival');
       return;
     }
 
-    plane.classList.add('is-flying');
-    geometry = null;
+    route = null;
     render();
-    for (const element of [cover, perch, main, footer, contact, contactTitle]) layout.observe(element);
+    layout.observe(cover);
+    layout.observe(perch);
+    approach.observe(contactTitle);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', invalidate);
     window.addEventListener('pageshow', invalidate);
