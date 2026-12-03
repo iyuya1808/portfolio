@@ -22,7 +22,7 @@ export default {
     now: 'Third-year, Department of System Design Engineering, Keio University'
   },
   "meta": {
-    "description": "Yuya Itonaga, founder of Technophere Inc. I build KPass for Keio students and run dozens of websites with help from AI agents."
+    "description": "Portfolio of Yuya Itonaga, founder of Technophere Inc. Projects include KPass, website operations and AI-assisted editorial work."
   },
   "nav": {
     "works": "App development",
@@ -34,9 +34,13 @@ export default {
     "skip": "Skip to content"
   },
   "cover": {
-    "statement": "I build KPass and run dozens of websites.",
     "role": "Founder of Technophere Inc.",
     "sub": "System design engineering student at Keio University"
+  },
+  "disclosure": {
+    "list": "View list",
+    "timeline": "View timeline",
+    "close": "Close"
   },
   "works": {
     "title": "App development",
@@ -44,8 +48,7 @@ export default {
       "screen0": "KPass home screen showing today’s classes and assignment checklist",
       "screen1": "KPass assignment checklist sorted by deadline",
       "result": "5,700+ registered users as of November 2026",
-      "tagline": "Timetables and assignments in one place for Keio students.",
-      "about": "Students used to check several sites and documents to find classes, assignments and rooms. KPass brings them together, with K-LMS imports for timetables and assignments on iPhone.",
+      "about": "KPass helps Keio University students manage timetables and assignments and find classrooms. On iPhone, it can import timetables and assignments from K-LMS.",
       "role": "Product planning, interface design, iOS and Android development, operations",
       "link": "KPass product page"
     },
@@ -58,31 +61,31 @@ export default {
     "apps": "Apps",
     "items": {
       "brawltech": {
-        "desc": "A Brawl Stars companion for live map win rates and your own battle history."
+        "desc": "A Brawl Stars app with win rates by map and player battle history."
       },
       "zeroshot": {
-        "desc": "An iPhone camera that captures both orientations in one shot and lets you choose the frame later."
+        "desc": "An iPhone camera app that captures portrait and landscape frames and lets you choose a photo later."
       },
       "juggly": {
-        "desc": "Turn free calendar slots into suggestions you can share."
+        "desc": "An app that makes shareable meeting suggestions from free calendar slots."
       },
       "dewtime": {
-        "desc": "A morning routine timer that grows your aquarium when you finish on time."
+        "desc": "A timer for morning routines. Finishing on time grows the fish in the aquarium."
       },
       "familyboard": {
-        "desc": "Share dinner plans, arrival times and shopping with family. Preparing for release."
+        "desc": "An app for sharing dinner plans, arrival times and shopping with family. Release pending."
       },
       "quotamenu": {
-        "desc": "Check AI service quotas and reset times from the Mac menu bar."
+        "desc": "A Mac app that shows AI service quotas and reset times in the menu bar."
       },
       "runroster": {
         "desc": "Reserve simulators and emulators and see which devices are in use."
       },
       "vibeup": {
-        "desc": "Discover independently built apps and support their makers."
+        "desc": "A website for finding independently built apps and supporting their makers."
       },
       "mimishare": {
-        "desc": "Rent a theme park headband for the day. I built booking and checkout."
+        "desc": "A day rental service for theme park headbands. I built booking and checkout."
       },
       "alg": {
         "desc": "A WordPress plugin for creating app store links in the block editor."
@@ -99,7 +102,7 @@ export default {
   },
   "media": {
     "title": "Website operations",
-    "lead": "I run sites on games, technology and university life. For Game Labs, I build game-specific guides and tools for searching and comparing game data.",
+    "lead": "I operate dozens of websites on games, technology and university life. Game Labs publishes game-specific guides, databases and tools for comparing stats.",
     "hub": "Visit the Game Labs hub",
     "total": "Total page views",
     "live": "Active Game Labs",
@@ -176,18 +179,18 @@ export default {
     "campus": "Keio Campus Guide"
   },
   "ai": {
-    "title": "Editing with AI agents",
-    "intro": "On Game Labs, our AI team handles recurring editorial work.",
+    "title": "Editorial tasks handled by AI agents",
+    "intro": "AI agents handle some of the recurring editorial work on Game Labs.",
     "check": {
-      "title": "Check articles",
+      "title": "Article checks",
       "detail": "Agents check official game news and identify guides affected by updates or events."
     },
     "edit": {
-      "title": "Review changes",
+      "title": "Review of proposed edits",
       "detail": "Separate agents draft and review changes, checking sources and details before an article is updated."
     },
     "report": {
-      "title": "Hand off decisions",
+      "title": "Reporting and handoff",
       "detail": "Results are summarized in Slack. I review items that need an editorial judgment."
     }
   },
@@ -202,7 +205,7 @@ export default {
   },
   "contact": {
     "title": "Contact",
-    "lead": "For app and web projects or questions about a product, use the Technophere contact form.",
+    "lead": "I accept inquiries about app and website development and the products listed here.",
     "form": "Open contact form"
   },
   "footer": {
