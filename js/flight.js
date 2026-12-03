@@ -1,6 +1,7 @@
 (() => {
   const cover = document.querySelector('#cover');
   const airspace = cover.querySelector('.cover__airspace');
+  const clouds = cover.querySelector('.cover__clouds');
   const perch = cover.querySelector('.cover__flight');
   const plane = perch.querySelector('.paper-plane');
   const trail = airspace.querySelector('.flight-trail path');
@@ -67,6 +68,7 @@
 
     const scroll = Math.max(0, window.scrollY);
     const progress = clamp(scroll / route.duration);
+    clouds.style.transform = `translateY(${Math.min(scroll, route.duration) * .72}px)`;
     if (progress === 1) {
       airspace.style.visibility = 'hidden';
       return;
@@ -120,6 +122,7 @@
       frame = 0;
       plane.removeAttribute('style');
       airspace.removeAttribute('style');
+      clouds.removeAttribute('style');
       trail.removeAttribute('d');
       cover.classList.remove('is-drifting');
       contact.classList.remove('has-arrival');
