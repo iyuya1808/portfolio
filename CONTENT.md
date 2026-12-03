@@ -8,7 +8,7 @@
 - 自己紹介、アプリ開発、Webサイト運営、プロフィール、問い合わせの順。アプリ開発ではKPassを先頭に、その他のアプリとMacツールを開閉できる一覧にする。AI社員の事例と攻略Lab・その他のWeb制作はWebサイト運営の中にまとめる。既存のセクションIDを入口として使い、経歴はプロフィールの開閉できる年表にまとめる。
 - KPassの事例は公式App Galleryの実画面とアイコンを使う。BrawlTechとZeroShotはその他のアプリに掲載する。AI社員の紹介は攻略Labの定期編集業務を例にする。
 - 攻略Labは公開中の各ゲームのサイトへ直接リンクし、開設日の古い順に並べる。同日の並びと公式アイコンは XServerSites の攻略Labカタログ・会社サイトの `image/lab-icons/` に合わせる。
-- プロフィール写真は矢上キャンパスの IMG_4809。幅に合わせて `assets/images/photo/lab-{800,1600}.webp` を使い分ける。共有画像は `.github/og-source.html` を1200×630で撮影して `assets/images/og-portfolio.png` に保存する。CSS・共有画像更新時は対応するURLの `?v=` も更新する。
+- 表紙の写真は矢上キャンパスの IMG_4809。幅に合わせて `assets/images/photo/lab-{800,1600}.webp` を使い分ける。共有画像は `.github/og-source.html` を1200×630で撮影して `assets/images/og-portfolio.png` に保存する。CSS・共有画像更新時は対応するURLの `?v=` も更新する。
 - canonical、hreflang、`sitemap.xml` は日英の既存URLを使う。JSON-LDは ProfilePage → Person。会社のXアカウントは Organization の sameAs に置く。
 
 ## PV

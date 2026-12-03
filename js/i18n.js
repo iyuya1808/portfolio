@@ -37,6 +37,7 @@ export default {
     "role": "Founder of Technophere Inc.",
     "sub": "System design engineering student at Keio University",
     "index": "Projects and operations",
+    "location": "Keio University, Yagami Campus",
     "kpass": "Timetable and assignment management for Keio students",
     "web": "Game Labs, the Technophere blog and AI-assisted editing"
   },
@@ -200,7 +201,6 @@ export default {
   "story": {
     "title": "About",
     "photo": "Yuya Itonaga at the Keio Yagami Campus lounge",
-    "name": "Yuya Itonaga",
     "bio": "I began writing game guides in 2021 and started Technophere in 2023, in my last year of high school. I incorporated in October 2026 and now build apps and run online media.",
     "mentor": "At Life is Tech!, I mentor teens in iPhone development and help working adults bring digital tools into their work.",
     "timeline": "Career timeline",

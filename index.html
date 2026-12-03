@@ -15,7 +15,7 @@
   <meta property="og:title" content="糸長優矢（Yuya Itonaga）| Portfolio">
   <meta property="og:description" content="糸長優矢（Yuya Itonaga）のポートフォリオ。株式会社Technophere代表。KPassの開発、Webサイトの運営、AIを使った編集業務を紹介します。">
   <meta property="og:url" content="https://technophere.com/portfolio/">
-  <meta property="og:image" content="https://technophere.com/portfolio/assets/images/og-portfolio.png?v=20261203e">
+  <meta property="og:image" content="https://technophere.com/portfolio/assets/images/og-portfolio.png?v=20261203f">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Technophere">
@@ -23,7 +23,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@technophere">
-  <meta name="theme-color" content="#f3f3ef">
+  <meta name="theme-color" content="#eef1f7">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,8 +53,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Murecho:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261203e">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;family=Murecho:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261203f">
 
 </head>
 <body>
@@ -75,14 +75,18 @@
   <main id="main" tabindex="-1">
     <section class="cover wrap" id="cover" aria-labelledby="cover-title">
       <div class="cover__identity">
-        <div>
+        <div class="cover__nameplate">
           <h1 id="cover-title" lang="ja">糸長優矢</h1>
           <p class="cover__roman" lang="en">Yuya Itonaga</p>
+          <div class="cover__bio">
+            <p class="cover__role" data-i18n="cover.role">株式会社Technophere 代表</p>
+            <p class="cover__sub" data-i18n-html="cover.sub">慶應義塾大学 理工学部 <wbr><span class="cover__department">システムデザイン工学科</span></p>
+          </div>
         </div>
-        <div class="cover__bio">
-          <p class="cover__role" data-i18n="cover.role">株式会社Technophere 代表</p>
-          <p class="cover__sub" data-i18n="cover.sub">慶應義塾大学 理工学部 システムデザイン工学科</p>
-        </div>
+        <figure class="cover__photo">
+          <img src="assets/images/photo/lab-1600.webp" alt="矢上キャンパスのラウンジに座る糸長優矢" width="1600" height="1345" fetchpriority="high" data-i18n-alt="story.photo" srcset="assets/images/photo/lab-800.webp 800w, assets/images/photo/lab-1600.webp 1600w" sizes="(max-width: 740px) 94vw, 680px">
+          <figcaption data-i18n="cover.location">慶應義塾大学 矢上キャンパス</figcaption>
+        </figure>
       </div>
       <nav class="work-index" aria-labelledby="work-index-title">
         <h2 id="work-index-title" data-i18n="cover.index">制作・運営</h2>
@@ -108,12 +112,12 @@
         <h2 data-i18n="works.title">アプリ開発</h2>
       </div>
 
-      <article class="work work--kpass">
+      <article class="work" aria-labelledby="kpass-title">
         <div class="work__text">
           <div class="work__identity">
             <img src="assets/images/products/kpass.png" alt="" width="512" height="512" loading="lazy">
             <div>
-              <h3>KPass</h3>
+              <h3 id="kpass-title">KPass</h3>
               <p class="work__meta">iOS / Android <span aria-hidden="true">·</span> <time datetime="2025-12">2025.12</time></p>
             </div>
           </div>
@@ -127,7 +131,7 @@
           <a href="https://app.technophere.com/kpass/" class="text-link" data-i18n="works.kpass.link">KPassの公式ページ</a>
         </div>
         <div class="work__screens">
-          <img src="assets/images/works/home-2026-12.webp" alt="KPassのホーム画面。今日の授業と課題チェック" width="1206" height="2622" data-i18n-alt="works.kpass.screen0" fetchpriority="high">
+          <img src="assets/images/works/home-2026-12.webp" alt="KPassのホーム画面。今日の授業と課題チェック" width="1206" height="2622" data-i18n-alt="works.kpass.screen0" loading="lazy">
           <img src="assets/images/works/assignments-2026-12.webp" alt="KPassの課題チェック。締切が近い順に並ぶ" width="1206" height="2622" loading="lazy" data-i18n-alt="works.kpass.screen1">
         </div>
       </article>
@@ -264,116 +268,148 @@
         </div>
         <ul class="lab-list">
           <li class="lab">
-            <img src="assets/images/labs/brawlstars.webp" alt="" width="112" height="112" loading="lazy">
-            <div>
-              <a href="https://game.technophere.com/brawlstars/" class="text-link" data-i18n="media.labs.brawlstars.name">ブロスタ攻略Lab</a>
-              <p data-i18n="media.labs.brawlstars.topics">キャラ性能・Tier表・イベント</p>
-            </div>
+            <a href="https://game.technophere.com/brawlstars/" class="lab__link">
+              <img src="assets/images/labs/brawlstars.webp" alt="" width="112" height="112" loading="lazy">
+              <div>
+                <span class="lab__name" data-i18n="media.labs.brawlstars.name">ブロスタ攻略Lab</span>
+                <p data-i18n="media.labs.brawlstars.topics">キャラ性能・Tier表・イベント</p>
+              </div>
+            </a>
           </li>
           <li class="lab">
-            <img src="assets/images/labs/msfs.webp" alt="" width="112" height="112" loading="lazy">
-            <div>
-              <a href="https://game.technophere.com/msfs/" class="text-link" data-i18n="media.labs.msfs.name">MSFS攻略Lab</a>
-              <p data-i18n="media.labs.msfs.topics">機体・空港・アドオン</p>
-            </div>
+            <a href="https://game.technophere.com/msfs/" class="lab__link">
+              <img src="assets/images/labs/msfs.webp" alt="" width="112" height="112" loading="lazy">
+              <div>
+                <span class="lab__name" data-i18n="media.labs.msfs.name">MSFS攻略Lab</span>
+                <p data-i18n="media.labs.msfs.topics">機体・空港・アドオン</p>
+              </div>
+            </a>
           </li>
           <li class="lab">
-            <img src="assets/images/labs/tsumtsum.webp" alt="" width="112" height="112" loading="lazy">
-            <div>
-              <a href="https://game.technophere.com/tsumtsum/" class="text-link" data-i18n="media.labs.tsumtsum.name">ツムツム攻略Lab</a>
-              <p data-i18n="media.labs.tsumtsum.topics">新ツム評価・コイン稼ぎ</p>
-            </div>
+            <a href="https://game.technophere.com/tsumtsum/" class="lab__link">
+              <img src="assets/images/labs/tsumtsum.webp" alt="" width="112" height="112" loading="lazy">
+              <div>
+                <span class="lab__name" data-i18n="media.labs.tsumtsum.name">ツムツム攻略Lab</span>
+                <p data-i18n="media.labs.tsumtsum.topics">新ツム評価・コイン稼ぎ</p>
+              </div>
+            </a>
           </li>
           <li class="lab">
-            <img src="assets/images/labs/efootball.webp" alt="" width="112" height="112" loading="lazy">
-            <div>
-              <a href="https://game.technophere.com/efootball/" class="text-link" data-i18n="media.labs.efootball.name">eFootball攻略Lab</a>
-              <p data-i18n="media.labs.efootball.topics">選手データ・育成・戦術</p>
-            </div>
+            <a href="https://game.technophere.com/efootball/" class="lab__link">
+              <img src="assets/images/labs/efootball.webp" alt="" width="112" height="112" loading="lazy">
+              <div>
+                <span class="lab__name" data-i18n="media.labs.efootball.name">eFootball攻略Lab</span>
+                <p data-i18n="media.labs.efootball.topics">選手データ・育成・戦術</p>
+              </div>
+            </a>
           </li>
           <li class="lab">
-            <img src="assets/images/labs/cities-skylines.webp" alt="" width="112" height="112" loading="lazy">
-            <div>
-              <a href="https://game.technophere.com/cities-skylines/" class="text-link" data-i18n="media.labs.cities-skylines.name">Cities: Skylines攻略Lab</a>
-              <p data-i18n="media.labs.cities-skylines.topics">街づくり・MOD・地形</p>
-            </div>
+            <a href="https://game.technophere.com/cities-skylines/" class="lab__link">
+              <img src="assets/images/labs/cities-skylines.webp" alt="" width="112" height="112" loading="lazy">
+              <div>
+                <span class="lab__name" data-i18n="media.labs.cities-skylines.name">Cities: Skylines攻略Lab</span>
+                <p data-i18n="media.labs.cities-skylines.topics">街づくり・MOD・地形</p>
+              </div>
+            </a>
           </li>
           <li class="lab">
-            <img src="assets/images/labs/clashroyale.webp" alt="" width="112" height="112" loading="lazy">
-            <div>
-              <a href="https://game.technophere.com/clashroyale/" class="text-link" data-i18n="media.labs.clashroyale.name">クラロワ攻略Lab</a>
-              <p data-i18n="media.labs.clashroyale.topics">デッキ・カード・勝率</p>
-            </div>
+            <a href="https://game.technophere.com/clashroyale/" class="lab__link">
+              <img src="assets/images/labs/clashroyale.webp" alt="" width="112" height="112" loading="lazy">
+              <div>
+                <span class="lab__name" data-i18n="media.labs.clashroyale.name">クラロワ攻略Lab</span>
+                <p data-i18n="media.labs.clashroyale.topics">デッキ・カード・勝率</p>
+              </div>
+            </a>
           </li>
           <li class="lab">
-            <img src="assets/images/labs/nte.webp" alt="" width="112" height="112" loading="lazy">
-            <div>
-              <a href="https://game.technophere.com/nte/" class="text-link" data-i18n="media.labs.nte.name">NTE攻略Lab</a>
-              <p data-i18n="media.labs.nte.topics">キャラ・弧盤・マップ</p>
-            </div>
+            <a href="https://game.technophere.com/nte/" class="lab__link">
+              <img src="assets/images/labs/nte.webp" alt="" width="112" height="112" loading="lazy">
+              <div>
+                <span class="lab__name" data-i18n="media.labs.nte.name">NTE攻略Lab</span>
+                <p data-i18n="media.labs.nte.topics">キャラ・弧盤・マップ</p>
+              </div>
+            </a>
           </li>
           <li class="lab">
-            <img src="assets/images/labs/prospi.webp" alt="" width="112" height="112" loading="lazy">
-            <div>
-              <a href="https://game.technophere.com/prospi/" class="text-link" data-i18n="media.labs.prospi.name">プロスピA攻略Lab</a>
-              <p data-i18n="media.labs.prospi.topics">選手データ・育成・オーダー</p>
-            </div>
+            <a href="https://game.technophere.com/prospi/" class="lab__link">
+              <img src="assets/images/labs/prospi.webp" alt="" width="112" height="112" loading="lazy">
+              <div>
+                <span class="lab__name" data-i18n="media.labs.prospi.name">プロスピA攻略Lab</span>
+                <p data-i18n="media.labs.prospi.topics">選手データ・育成・オーダー</p>
+              </div>
+            </a>
           </li>
           <li class="lab">
-            <img src="assets/images/labs/monst.webp" alt="" width="112" height="112" loading="lazy">
-            <div>
-              <a href="https://game.technophere.com/monst/" class="text-link" data-i18n="media.labs.monst.name">モンスト攻略Lab</a>
-              <p data-i18n="media.labs.monst.topics">キャラ性能・ギミック検索</p>
-            </div>
+            <a href="https://game.technophere.com/monst/" class="lab__link">
+              <img src="assets/images/labs/monst.webp" alt="" width="112" height="112" loading="lazy">
+              <div>
+                <span class="lab__name" data-i18n="media.labs.monst.name">モンスト攻略Lab</span>
+                <p data-i18n="media.labs.monst.topics">キャラ性能・ギミック検索</p>
+              </div>
+            </a>
           </li>
           <li class="lab">
-            <img src="assets/images/labs/pazudora.webp" alt="" width="112" height="112" loading="lazy">
-            <div>
-              <a href="https://game.technophere.com/pazudora/" class="text-link" data-i18n="media.labs.pazudora.name">パズドラ攻略Lab</a>
-              <p data-i18n="media.labs.pazudora.topics">モンスター・覚醒・ダンジョン</p>
-            </div>
+            <a href="https://game.technophere.com/pazudora/" class="lab__link">
+              <img src="assets/images/labs/pazudora.webp" alt="" width="112" height="112" loading="lazy">
+              <div>
+                <span class="lab__name" data-i18n="media.labs.pazudora.name">パズドラ攻略Lab</span>
+                <p data-i18n="media.labs.pazudora.topics">モンスター・覚醒・ダンジョン</p>
+              </div>
+            </a>
           </li>
           <li class="lab">
-            <img src="assets/images/labs/gta6.webp" alt="" width="112" height="112" loading="lazy">
-            <div>
-              <a href="https://game.technophere.com/gta6/" class="text-link" data-i18n="media.labs.gta6.name">GTA6攻略Lab</a>
-              <p data-i18n="media.labs.gta6.topics">ミッション・収集物・車両</p>
-            </div>
+            <a href="https://game.technophere.com/gta6/" class="lab__link">
+              <img src="assets/images/labs/gta6.webp" alt="" width="112" height="112" loading="lazy">
+              <div>
+                <span class="lab__name" data-i18n="media.labs.gta6.name">GTA6攻略Lab</span>
+                <p data-i18n="media.labs.gta6.topics">ミッション・収集物・車両</p>
+              </div>
+            </a>
           </li>
           <li class="lab">
-            <img src="assets/images/labs/pokechamp.webp" alt="" width="112" height="112" loading="lazy">
-            <div>
-              <a href="https://game.technophere.com/pokechamp/" class="text-link" data-i18n="media.labs.pokechamp.name">ポケチャン攻略Lab</a>
-              <p data-i18n="media.labs.pokechamp.topics">ポケモン図鑑・対戦データ</p>
-            </div>
+            <a href="https://game.technophere.com/pokechamp/" class="lab__link">
+              <img src="assets/images/labs/pokechamp.webp" alt="" width="112" height="112" loading="lazy">
+              <div>
+                <span class="lab__name" data-i18n="media.labs.pokechamp.name">ポケチャン攻略Lab</span>
+                <p data-i18n="media.labs.pokechamp.topics">ポケモン図鑑・対戦データ</p>
+              </div>
+            </a>
           </li>
           <li class="lab">
-            <img src="assets/images/labs/sakatsuku.webp" alt="" width="112" height="112" loading="lazy">
-            <div>
-              <a href="https://game.technophere.com/sakatsuku/" class="text-link" data-i18n="media.labs.sakatsuku.name">サカつく攻略Lab</a>
-              <p data-i18n="media.labs.sakatsuku.topics">序盤攻略・選手・スカウト</p>
-            </div>
+            <a href="https://game.technophere.com/sakatsuku/" class="lab__link">
+              <img src="assets/images/labs/sakatsuku.webp" alt="" width="112" height="112" loading="lazy">
+              <div>
+                <span class="lab__name" data-i18n="media.labs.sakatsuku.name">サカつく攻略Lab</span>
+                <p data-i18n="media.labs.sakatsuku.topics">序盤攻略・選手・スカウト</p>
+              </div>
+            </a>
           </li>
           <li class="lab">
-            <img src="assets/images/labs/mkworld.webp" alt="" width="112" height="112" loading="lazy">
-            <div>
-              <a href="https://game.technophere.com/mkworld/" class="text-link" data-i18n="media.labs.mkworld.name">マリオカート ワールド攻略Lab</a>
-              <p data-i18n="media.labs.mkworld.topics">キャラ・マシン・コース</p>
-            </div>
+            <a href="https://game.technophere.com/mkworld/" class="lab__link">
+              <img src="assets/images/labs/mkworld.webp" alt="" width="112" height="112" loading="lazy">
+              <div>
+                <span class="lab__name" data-i18n="media.labs.mkworld.name">マリオカート ワールド攻略Lab</span>
+                <p data-i18n="media.labs.mkworld.topics">キャラ・マシン・コース</p>
+              </div>
+            </a>
           </li>
           <li class="lab">
-            <img src="assets/images/labs/fh6.webp" alt="" width="112" height="112" loading="lazy">
-            <div>
-              <a href="https://game.technophere.com/fh6/" class="text-link" data-i18n="media.labs.fh6.name">Forza Horizon 6攻略Lab</a>
-              <p data-i18n="media.labs.fh6.topics">車種・入手先・報酬</p>
-            </div>
+            <a href="https://game.technophere.com/fh6/" class="lab__link">
+              <img src="assets/images/labs/fh6.webp" alt="" width="112" height="112" loading="lazy">
+              <div>
+                <span class="lab__name" data-i18n="media.labs.fh6.name">Forza Horizon 6攻略Lab</span>
+                <p data-i18n="media.labs.fh6.topics">車種・入手先・報酬</p>
+              </div>
+            </a>
           </li>
           <li class="lab">
-            <img src="assets/images/labs/endfield.webp" alt="" width="112" height="112" loading="lazy">
-            <div>
-              <a href="https://game.technophere.com/endfield/" class="text-link" data-i18n="media.labs.endfield.name">エンドフィールド攻略Lab</a>
-              <p data-i18n="media.labs.endfield.topics">序盤育成・素材・集成工業</p>
-            </div>
+            <a href="https://game.technophere.com/endfield/" class="lab__link">
+              <img src="assets/images/labs/endfield.webp" alt="" width="112" height="112" loading="lazy">
+              <div>
+                <span class="lab__name" data-i18n="media.labs.endfield.name">エンドフィールド攻略Lab</span>
+                <p data-i18n="media.labs.endfield.topics">序盤育成・素材・集成工業</p>
+              </div>
+            </a>
           </li>
         </ul>
         <div class="media-links">
@@ -434,13 +470,11 @@
         <h2 data-i18n="story.title">プロフィール</h2>
       </div>
       <div class="story-grid">
-        <figure class="portrait">
-          <img src="assets/images/photo/lab-1600.webp" alt="矢上キャンパスのラウンジに座る糸長優矢" width="1600" height="1345" loading="lazy" data-i18n-alt="story.photo" srcset="assets/images/photo/lab-800.webp 800w, assets/images/photo/lab-1600.webp 1600w" sizes="(max-width: 740px) 90vw, 440px">
-        </figure>
         <div class="story-copy">
-          <h3 data-i18n="story.name">糸長優矢</h3>
           <p data-i18n="story.bio">2021年にゲーム攻略記事を書き始め、高校3年だった2023年にテクノフィアを立ち上げました。2026年10月に法人化し、現在はアプリ開発とメディア運営を続けています。</p>
           <p data-i18n="story.mentor">Life is Tech!では中高生のiPhoneアプリ開発と、社会人のDXをサポートしています。</p>
+        </div>
+        <div class="story-details">
           <dl class="profile-stack" id="tools">
             <dt data-i18n="story.tools">主に使う技術</dt>
             <dd>SwiftUI / Flutter / WordPress / Next.js</dd>
