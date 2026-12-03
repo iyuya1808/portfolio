@@ -481,23 +481,22 @@ a { color: inherit; }
   filter: drop-shadow(0 2px 2px rgb(21 43 70 / .46));
 }
 .arrival-plane path { transform-box: fill-box; transform-origin: center; }
-.arrival-plane path:nth-child(1) { --fold-x: -114px; --fold-y: -49px; --fold-tilt: -36deg; }
-.arrival-plane path:nth-child(2) { --fold-x: -109px; --fold-y: -116px; --fold-tilt: -26deg; }
-.arrival-plane path:nth-child(3) { --fold-x: 16px; --fold-y: -151px; --fold-tilt: 32deg; }
-.arrival-plane path:nth-child(4) { --fold-x: 118px; --fold-y: -117px; --fold-tilt: 24deg; }
+.arrival-plane path:nth-child(1) { --fold-x: -235px; --fold-y: -31px; --fold-tilt: -36deg; }
+.arrival-plane path:nth-child(2) { --fold-x: -117px; --fold-y: -132px; --fold-tilt: -26deg; }
+.arrival-plane path:nth-child(3) { --fold-x: 92px; --fold-y: -145px; --fold-tilt: 32deg; }
+.arrival-plane path:nth-child(4) { --fold-x: 225px; --fold-y: -125px; --fold-tilt: 24deg; }
 @media (prefers-reduced-motion: no-preference) {
   .has-arrival .arrival-plane {
     visibility: visible;
-    animation: paper-landing 1100ms cubic-bezier(.19, .65, .28, 1) both;
+    animation: paper-landing var(--landing-time) cubic-bezier(.2, .58, .37, .94) both;
   }
   .has-arrival .arrival-plane path {
-    animation: unfold-paper 540ms cubic-bezier(.16, .65, .3, 1) 1310ms both;
+    animation: unfold-paper 540ms cubic-bezier(.16, .65, .3, 1) var(--landing-time) both;
   }
 }
 @keyframes paper-landing {
   0% { transform: translate(clamp(140px, 29vw, 380px), -60px) rotate(-39deg) scaleX(-1); opacity: 0; }
   16% { opacity: 1; }
-  76% { transform: translate(25px, -5px) rotate(-26deg) scaleX(-1); opacity: 1; }
   100% { transform: translate(0, 0) rotate(-24deg) scaleX(-1); opacity: 1; }
 }
 @keyframes unfold-paper {
@@ -509,6 +508,7 @@ a { color: inherit; }
 .contact p { max-width: 48em; color: var(--night-muted); }
 .contact__form {
   --arrival-inset: clamp(52px, 8vw, 110px);
+  --landing-time: 1100ms;
   position: relative;
   isolation: isolate;
   display: flex;
