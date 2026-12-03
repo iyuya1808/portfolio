@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>糸長優矢（Yuya Itonaga）| Portfolio</title>
-  <meta name="description" content="糸長優矢（Yuya Itonaga）のポートフォリオ。株式会社Technophere代表。KPass、BrawlTech、ZeroShotの開発と、ゲーム攻略Labの運営。">
+  <meta name="description" content="糸長優矢（Yuya Itonaga）のポートフォリオ。株式会社Technophere代表。慶應生向けアプリKPassの開発と、AI社員を活用した数十のWebサイトの運営。">
   <link rel="canonical" href="https://technophere.com/portfolio/">
   <link rel="alternate" hreflang="ja" href="https://technophere.com/portfolio/">
   <link rel="alternate" hreflang="en" href="https://technophere.com/portfolio/en/">
@@ -13,9 +13,9 @@
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="糸長優矢（Yuya Itonaga）| Portfolio">
-  <meta property="og:description" content="糸長優矢（Yuya Itonaga）のポートフォリオ。株式会社Technophere代表。KPass、BrawlTech、ZeroShotの開発と、ゲーム攻略Labの運営。">
+  <meta property="og:description" content="糸長優矢（Yuya Itonaga）のポートフォリオ。株式会社Technophere代表。慶應生向けアプリKPassの開発と、AI社員を活用した数十のWebサイトの運営。">
   <meta property="og:url" content="https://technophere.com/portfolio/">
-  <meta property="og:image" content="https://technophere.com/portfolio/assets/images/og-portfolio.png?v=20261203">
+  <meta property="og:image" content="https://technophere.com/portfolio/assets/images/og-portfolio.png?v=20261203b">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Technophere">
@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Murecho:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261203">
+  <link rel="stylesheet" href="css/style.css?v=20261203b">
 
 </head>
 <body>
@@ -63,10 +63,11 @@
     <div class="wrap site-header__inner">
       <a href="#cover" class="site-name">Yuya Itonaga</a>
       <nav class="site-nav" aria-label="メインナビゲーション" data-i18n-aria="nav.label">
-        <a href="#works" data-i18n="nav.works">制作実績</a>
-        <a href="#media" data-i18n="nav.media">攻略Lab</a>
-        <a href="#story" data-i18n="nav.story">プロフィール</a>
-        <a href="#contact" data-i18n="nav.contact">お問い合わせ</a>
+        <a href="#works" data-i18n="nav.works">KPass</a>
+        <a href="#media" data-i18n="nav.media">Web運営</a>
+        <a href="#ai-team" data-i18n="nav.ai">AI社員</a>
+        <a href="#story" data-i18n="nav.story">経歴</a>
+        <a href="#contact" data-i18n="nav.contact">連絡先</a>
       </nav>
       <a href="en/" class="top__lang" hreflang="en" lang="en" aria-label="英語版" data-i18n-aria="nav.language"><span>EN</span></a>
     </div>
@@ -76,17 +77,17 @@
     <section class="cover wrap" id="cover" aria-labelledby="cover-title">
       <div>
         <h1 id="cover-title">Yuya Itonaga</h1>
-        <p class="cover__statement" data-i18n="cover.statement">アプリをつくり、攻略メディアを運営しています。</p>
+        <p class="cover__statement" data-i18n="cover.statement">KPassを開発し、数十のWebサイトを運営しています。</p>
       </div>
       <div class="cover__bio">
         <p class="cover__role" data-i18n="cover.role">糸長優矢｜株式会社Technophere 代表</p>
-        <p class="cover__sub" data-i18n="cover.sub">慶應義塾大学 理工学部 システムデザイン工学科。KPassなどのアプリを企画し、設計から公開後の運用まで手がけています。</p>
+        <p class="cover__sub" data-i18n="cover.sub">慶應義塾大学 理工学部 システムデザイン工学科。テクノフィアでは、記事の点検や更新をAI社員にも任せています。</p>
       </div>
     </section>
 
     <section class="wrap chapter chapter--works" id="works">
       <div class="section-head">
-        <h2 data-i18n="works.title">制作実績</h2>
+        <h2>KPass</h2>
       </div>
 
       <article class="work work--kpass">
@@ -94,7 +95,7 @@
           <div class="work__identity">
             <img src="assets/images/products/kpass.png" alt="" width="512" height="512" loading="lazy">
             <div>
-              <h3>KPass</h3>
+              <h3 data-i18n="works.kpass.identity">慶應生向けアプリ</h3>
               <p class="work__meta">iOS / Android <span aria-hidden="true">·</span> <time datetime="2025-12">2025.12</time></p>
             </div>
           </div>
@@ -114,158 +115,15 @@
         </div>
       </article>
 
-      <article class="work work--brawltech">
-        <div class="work__text">
-          <div class="work__identity">
-            <img src="assets/images/products/brawltech.png" alt="" width="192" height="192" loading="lazy">
-            <div>
-              <h3>BrawlTech</h3>
-              <p class="work__meta">iOS / Android <span aria-hidden="true">·</span> <time datetime="2025-08">2025.08</time></p>
-            </div>
-          </div>
-          <p class="work__tagline" data-i18n="works.brawltech.tagline">いま遊べるマップで、どのキャラが強いか。</p>
-          <p data-i18n="works.brawltech.about">ブロスタ攻略Labで集計した対戦データを、対戦前にスマホで確認できるようにしました。マップごとの勝率や使用率のほか、自分の戦績も確認できます。</p>
-          <dl class="work__role">
-            <dt data-i18n="works.role">担当</dt>
-            <dd data-i18n="works.brawltech.role">企画・UI設計・アプリ開発・攻略Labとのデータ連携</dd>
-          </dl>
-          <ul class="work__stack" aria-label="使用技術" data-i18n-aria="works.stack"><li>Flutter</li><li>Riverpod</li><li>Firebase</li><li>WordPress REST API</li></ul>
-          <a href="https://app.technophere.com/brawltech/" class="text-link" data-i18n="works.brawltech.link">BrawlTechの公式ページ</a>
-        </div>
-        <div class="work__screens">
-          <img src="assets/images/works/brawltech-00.webp" alt="BrawlTechのホーム画面。開催中のマップを表示" width="640" height="1391" loading="lazy" data-i18n-alt="works.brawltech.screen0">
-          <img src="assets/images/works/brawltech-01.webp" alt="BrawlTechのマップ別勝率ランキング" width="640" height="1391" loading="lazy" data-i18n-alt="works.brawltech.screen1">
-        </div>
-      </article>
 
-      <article class="work work--zeroshot">
-        <div class="work__text">
-          <div class="work__identity">
-            <img src="assets/images/products/zeroshot.png" alt="" width="512" height="512" loading="lazy">
-            <div>
-              <h3>ZeroShot</h3>
-              <p class="work__meta">iOS <span aria-hidden="true">·</span> <time datetime="2026-09">2026.09</time></p>
-            </div>
-          </div>
-          <p class="work__tagline" data-i18n="works.zeroshot.tagline">縦と横を、シャッター1回で。</p>
-          <p data-i18n="works.zeroshot.about">撮る前に構図を決めきれないときに、縦と横の候補を残せるカメラです。iPhone内で写真を評価し、保存した1枚は後から選び直せます。</p>
-          <dl class="work__role">
-            <dt data-i18n="works.role">担当</dt>
-            <dd data-i18n="works.zeroshot.role">企画・UI設計・撮影と画像処理の実装</dd>
-          </dl>
-          <ul class="work__stack" aria-label="使用技術" data-i18n-aria="works.stack"><li>SwiftUI</li><li>AVFoundation</li><li>Vision</li><li>Core Image</li></ul>
-          <a href="https://app.technophere.com/zeroshot/" class="text-link" data-i18n="works.zeroshot.link">ZeroShotの公式ページ</a>
-        </div>
-        <div class="work__screens">
-          <img src="assets/images/works/zeroshot-00.webp" alt="ZeroShotのカメラ。縦画面に横構図のプレビューを表示" width="640" height="1385" loading="lazy" data-i18n-alt="works.zeroshot.screen0">
-          <img src="assets/images/works/zeroshot-01.webp" alt="ZeroShotの撮影候補一覧。自動で選んだ1枚を表示" width="640" height="1385" loading="lazy" data-i18n-alt="works.zeroshot.screen1">
-        </div>
-      </article>
-    </section>
-
-    <section class="wrap chapter" id="products">
-      <div class="section-head">
-        <h2 data-i18n="products.title">その他のプロダクト</h2>
-        <a href="https://app.technophere.com/" class="text-link" data-i18n="products.gallery">App Galleryを見る</a>
-      </div>
-      <div class="product-groups">
-        <div class="product-group">
-          <h3 data-i18n="products.apps">アプリ</h3>
-          <ul class="product-list">
-            <li class="product product--visual">
-              <img src="assets/images/products/juggly.png" alt="" width="96" height="96" loading="lazy">
-              <div>
-                <a class="text-link" href="https://app.technophere.com/juggly/">Juggly</a>
-                <p data-i18n="products.items.juggly.desc">カレンダーの空き時間を、共有できる日程候補に。</p>
-              </div>
-            </li>
-            <li class="product product--visual">
-              <img src="assets/images/products/dewtime.png" alt="" width="256" height="256" loading="lazy">
-              <div>
-                <a class="text-link" href="https://app.technophere.com/dewtime/">DewTime</a>
-                <p data-i18n="products.items.dewtime.desc">時間内に朝の支度を終えると、水槽が育つタイマー。</p>
-              </div>
-            </li>
-            <li class="product product--visual">
-              <img src="assets/images/products/familyboard.png" alt="" width="192" height="192" loading="lazy">
-              <div>
-                <a class="text-link" href="https://app.technophere.com/familyboard/">FamilyBoard</a>
-                <p data-i18n="products.items.familyboard.desc">夕食、帰宅、買い物の予定を家族で共有。公開準備中。</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <div class="product-group">
-          <h3 data-i18n="products.mac">Macのツール</h3>
-          <ul class="product-list">
-            <li class="product product--visual">
-              <img src="assets/images/products/quotamenu.webp" alt="" width="640" height="630" loading="lazy">
-              <div>
-                <a class="text-link" href="https://app.technophere.com/quotamenu/">QuotaMenu</a>
-                <p data-i18n="products.items.quotamenu.desc">AIサービスの使用枠とリセット時刻をメニューバーで確認。</p>
-              </div>
-            </li>
-            <li class="product product--visual">
-              <img src="assets/images/products/runroster.webp" alt="" width="807" height="640" loading="lazy">
-              <div>
-                <a class="text-link" href="https://app.technophere.com/runroster/">RunRoster</a>
-                <p data-i18n="products.items.runroster.desc">シミュレーターやエミュレーターの予約と利用状況を管理。</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <div class="product-group">
-          <h3 data-i18n="products.web">Web・共同制作</h3>
-          <ul class="product-list">
-            <li class="product product--visual">
-              <img src="assets/images/products/vibeup.webp" alt="" width="800" height="440" loading="lazy">
-              <div>
-                <a class="text-link" href="https://app.technophere.com/vibeup/">VibeUP</a>
-                <p data-i18n="products.items.vibeup.desc">個人開発のアプリを見つけ、作者を応援できるサービス。</p>
-              </div>
-            </li>
-            <li class="product product--visual">
-              <img src="assets/images/products/mimishare.png" alt="" width="192" height="192" loading="lazy">
-              <div>
-                <a class="text-link" href="https://app.technophere.com/mimishare/">Mimishare</a>
-                <p data-i18n="products.items.mimishare.desc">テーマパーク用のカチューシャを1日レンタル。予約・決済を実装。</p>
-              </div>
-            </li>
-            <li class="product">
-              <div>
-                <a class="text-link" href="https://campus.technophere.com/keio/" data-i18n="products.items.campus.name">慶應キャンパスガイド</a>
-                <p data-i18n="products.items.campus.desc">慶應の学事日程、キャンパス、サークル情報をまとめたサイト。</p>
-              </div>
-            </li>
-            <li class="product">
-              <div>
-                <a class="text-link" href="https://wordpress.org/plugins/app-link-generator/">App Link Generator</a>
-                <p data-i18n="products.items.alg.desc">アプリストアへのリンクをブロックエディタで作るWordPressプラグイン。</p>
-              </div>
-            </li>
-            <li class="product">
-              <div>
-                <a class="text-link" href="https://github.com/iyuya1808/Push-from-GitHub">Push from GitHub</a>
-                <p data-i18n="products.items.pfg.desc">テーマ・プラグインを管理画面からデプロイするWordPressプラグイン。</p>
-              </div>
-            </li>
-            <li class="product">
-              <div>
-                <a class="text-link" href="https://app.lemon-tech.jp/">Lemon AI</a>
-                <p data-i18n="products.items.lemon.desc">慶應のエンジニアサークルLemonのAI基盤。フロントエンドとUIを担当。</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
     </section>
 
     <section class="media" id="media">
       <div class="wrap chapter">
         <div class="section-head">
           <div>
-            <h2 data-i18n="media.title">攻略Lab</h2>
-            <p class="section-intro" data-i18n="media.lead">ゲームごとの攻略記事、データベース、性能比較ツールを企画・開発し、運営しています。</p>
+            <h2 data-i18n="media.title">Webサイト運営</h2>
+            <p class="section-intro" data-i18n="media.lead">ゲーム攻略、テクノロジー、大学生活など、数十のWebサイトを運営しています。攻略Labだけで16サイトあり、記事に加えてゲームデータを検索・比較できるツールも開発しています。</p>
           </div>
           <a href="https://game.technophere.com/" class="text-link" data-i18n="media.hub">攻略Labの公式ハブ</a>
         </div>
@@ -409,7 +267,142 @@
         </ul>
         <div class="media-links">
           <a href="https://blog.technophere.com/" class="text-link" data-i18n="media.blog">テクログ</a>
+          <a href="https://campus.technophere.com/keio/" class="text-link" data-i18n="media.campus">慶應キャンパスガイド</a>
           <a class="text-link" href="https://app.technophere.com/">App Gallery</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap chapter" id="ai-team">
+      <div class="section-head">
+        <h2 data-i18n="ai.title">AI社員と進めるサイト運営</h2>
+      </div>
+      <div class="ai-team">
+        <p data-i18n="ai.intro">テクノフィアでは、定期的な業務を担当するAIエージェントを「AI社員」と呼んでいます。攻略Labの編集では、記事の点検から更新、作業報告までを分担しています。</p>
+        <dl class="ai-team__tasks">
+          <div>
+            <dt data-i18n="ai.check.title">記事を点検する</dt>
+            <dd data-i18n="ai.check.detail">公式のゲーム情報を調べ、アップデートやイベントで内容が古くなった記事を探します。</dd>
+          </div>
+          <div>
+            <dt data-i18n="ai.edit.title">修正をレビューする</dt>
+            <dd data-i18n="ai.edit.detail">執筆とレビューを別のAIが担当し、出典や記述を確認してから更新します。</dd>
+          </div>
+          <div>
+            <dt data-i18n="ai.report.title">判断が必要なことを引き継ぐ</dt>
+            <dd data-i18n="ai.report.detail">作業結果はSlackにまとまり、編集方針などの判断が必要な項目は私が確認します。</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap chapter" id="products">
+      <div class="section-head">
+        <h2 data-i18n="products.title">その他のプロダクト</h2>
+        <a href="https://app.technophere.com/" class="text-link" data-i18n="products.gallery">App Galleryを見る</a>
+      </div>
+      <div class="product-groups">
+        <div class="product-group">
+          <h3 data-i18n="products.apps">アプリ</h3>
+          <ul class="product-list">
+            <li class="product product--visual">
+              <img src="assets/images/products/brawltech.png" alt="" width="192" height="192" loading="lazy">
+              <div>
+                <a class="text-link" href="https://app.technophere.com/brawltech/">BrawlTech</a>
+                <p data-i18n="products.items.brawltech.desc">開催中のマップの勝率や自分の戦績を調べられる、ブロスタの攻略アプリ。</p>
+              </div>
+            </li>
+            <li class="product product--visual">
+              <img src="assets/images/products/zeroshot.png" alt="" width="512" height="512" loading="lazy">
+              <div>
+                <a class="text-link" href="https://app.technophere.com/zeroshot/">ZeroShot</a>
+                <p data-i18n="products.items.zeroshot.desc">シャッター1回で縦と横の候補を残し、あとから選び直せるiPhoneカメラ。</p>
+              </div>
+            </li>
+            <li class="product product--visual">
+              <img src="assets/images/products/juggly.png" alt="" width="96" height="96" loading="lazy">
+              <div>
+                <a class="text-link" href="https://app.technophere.com/juggly/">Juggly</a>
+                <p data-i18n="products.items.juggly.desc">カレンダーの空き時間を、共有できる日程候補に。</p>
+              </div>
+            </li>
+            <li class="product product--visual">
+              <img src="assets/images/products/dewtime.png" alt="" width="256" height="256" loading="lazy">
+              <div>
+                <a class="text-link" href="https://app.technophere.com/dewtime/">DewTime</a>
+                <p data-i18n="products.items.dewtime.desc">時間内に朝の支度を終えると、水槽が育つタイマー。</p>
+              </div>
+            </li>
+            <li class="product product--visual">
+              <img src="assets/images/products/familyboard.png" alt="" width="192" height="192" loading="lazy">
+              <div>
+                <a class="text-link" href="https://app.technophere.com/familyboard/">FamilyBoard</a>
+                <p data-i18n="products.items.familyboard.desc">夕食、帰宅、買い物の予定を家族で共有。公開準備中。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="product-group">
+          <h3 data-i18n="products.mac">Macのツール</h3>
+          <ul class="product-list">
+            <li class="product product--visual">
+              <img src="assets/images/products/quotamenu.webp" alt="" width="640" height="630" loading="lazy">
+              <div>
+                <a class="text-link" href="https://app.technophere.com/quotamenu/">QuotaMenu</a>
+                <p data-i18n="products.items.quotamenu.desc">AIサービスの使用枠とリセット時刻をメニューバーで確認。</p>
+              </div>
+            </li>
+            <li class="product product--visual">
+              <img src="assets/images/products/runroster.webp" alt="" width="807" height="640" loading="lazy">
+              <div>
+                <a class="text-link" href="https://app.technophere.com/runroster/">RunRoster</a>
+                <p data-i18n="products.items.runroster.desc">シミュレーターやエミュレーターの予約と利用状況を管理。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="product-group">
+          <h3 data-i18n="products.web">Web・共同制作</h3>
+          <ul class="product-list">
+            <li class="product product--visual">
+              <img src="assets/images/products/vibeup.webp" alt="" width="800" height="440" loading="lazy">
+              <div>
+                <a class="text-link" href="https://app.technophere.com/vibeup/">VibeUP</a>
+                <p data-i18n="products.items.vibeup.desc">個人開発のアプリを見つけ、作者を応援できるサービス。</p>
+              </div>
+            </li>
+            <li class="product product--visual">
+              <img src="assets/images/products/mimishare.png" alt="" width="192" height="192" loading="lazy">
+              <div>
+                <a class="text-link" href="https://app.technophere.com/mimishare/">Mimishare</a>
+                <p data-i18n="products.items.mimishare.desc">テーマパーク用のカチューシャを1日レンタル。予約・決済を実装。</p>
+              </div>
+            </li>
+            <li class="product">
+              <div>
+                <a class="text-link" href="https://campus.technophere.com/keio/" data-i18n="products.items.campus.name">慶應キャンパスガイド</a>
+                <p data-i18n="products.items.campus.desc">慶應の学事日程、キャンパス、サークル情報をまとめたサイト。</p>
+              </div>
+            </li>
+            <li class="product">
+              <div>
+                <a class="text-link" href="https://wordpress.org/plugins/app-link-generator/">App Link Generator</a>
+                <p data-i18n="products.items.alg.desc">アプリストアへのリンクをブロックエディタで作るWordPressプラグイン。</p>
+              </div>
+            </li>
+            <li class="product">
+              <div>
+                <a class="text-link" href="https://github.com/iyuya1808/Push-from-GitHub">Push from GitHub</a>
+                <p data-i18n="products.items.pfg.desc">テーマ・プラグインを管理画面からデプロイするWordPressプラグイン。</p>
+              </div>
+            </li>
+            <li class="product">
+              <div>
+                <a class="text-link" href="https://app.lemon-tech.jp/">Lemon AI</a>
+                <p data-i18n="products.items.lemon.desc">慶應のエンジニアサークルLemonのAI基盤。フロントエンドとUIを担当。</p>
+              </div>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

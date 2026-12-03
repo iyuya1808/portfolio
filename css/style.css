@@ -116,7 +116,6 @@ a { color: inherit; }
   background: var(--panel);
   border: 1px solid var(--rule);
 }
-.work + .work { margin-top: 22px; }
 .work__text { align-self: center; padding: clamp(20px, 4.1vw, 54px); }
 .work__identity { display: flex; align-items: center; gap: 13px; margin-bottom: 17px; }
 .work__identity img { width: 51px; border-radius: 11px; flex: 0 0 auto; }
@@ -153,8 +152,6 @@ a { color: inherit; }
   background: white;
 }
 .work--kpass { --screen: #e7eaf6; }
-.work--brawltech { --screen: #e9ede5; }
-.work--zeroshot { --screen: #ebe6df; }
 
 .product-groups { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 24px 28px; }
 .product-group { min-width: 0; }
@@ -217,6 +214,17 @@ a { color: inherit; }
 .lab p { color: var(--night-muted); }
 .media-links { display: flex; flex-wrap: wrap; gap: 12px 25px; margin-top: 20px; }
 
+.ai-team {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 20px clamp(20px, 5vw, 64px);
+}
+.ai-team > p { color: var(--muted); }
+.ai-team__tasks > div { padding: 12px 0; border-top: 1px solid var(--rule); }
+.ai-team__tasks dt { font-weight: 700; }
+.ai-team__tasks dd { margin-top: 3px; color: var(--muted); font-size: .9rem; }
+#products { padding-top: 0; }
+
 .story-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(22px, 6vw, 84px); align-items: start; }
 .portrait img { width: 100%; }
 .story-copy h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); margin-bottom: 12px; }
@@ -248,7 +256,7 @@ a { color: inherit; }
 @media (max-width: 740px) {
   .site-header__inner { justify-content: space-between; gap: 0 9px; min-height: 0; }
   .site-nav { order: 1; flex-basis: 100%; justify-content: space-between; gap: 0 9px; margin: 0; border-top: 1px solid var(--rule); font-size: .82rem; }
-  .cover, .work, .media-grid, .story-grid, .contact__inner { grid-template-columns: minmax(0, 1fr); }
+  .cover, .work, .media-grid, .ai-team, .story-grid, .contact__inner { grid-template-columns: minmax(0, 1fr); }
   .cover { gap: 14px; padding-block: 32px; }
   .cover__bio { padding-left: 12px; }
   .work__identity { margin-bottom: 12px; }

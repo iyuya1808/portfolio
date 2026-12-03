@@ -22,11 +22,12 @@ export default {
     now: 'Third-year, Department of System Design Engineering, Keio University'
   },
   "meta": {
-    "description": "Portfolio of Yuya Itonaga, founder of Technophere Inc. and developer of KPass, BrawlTech and ZeroShot. I also run the Game Labs guide sites."
+    "description": "Yuya Itonaga, founder of Technophere Inc. I build KPass for Keio students and run dozens of websites with help from AI agents."
   },
   "nav": {
-    "works": "Work",
-    "media": "Game Labs",
+    "works": "KPass",
+    "media": "Websites",
+    "ai": "AI team",
     "story": "About",
     "contact": "Contact",
     "label": "Main navigation",
@@ -34,13 +35,13 @@ export default {
     "skip": "Skip to content"
   },
   "cover": {
-    "statement": "I build apps and run game guide sites.",
+    "statement": "I build KPass and run dozens of websites.",
     "role": "Founder of Technophere Inc.",
-    "sub": "I study system design engineering at Keio University. I take apps like KPass from the initial idea through design, release and day-to-day operation."
+    "sub": "I study system design engineering at Keio University. At Technophere, I use AI agents to help review and update articles."
   },
   "works": {
-    "title": "Selected work",
     "kpass": {
+      "identity": "An app for Keio students",
       "screen0": "KPass home screen showing today’s classes and assignment checklist",
       "screen1": "KPass assignment checklist sorted by deadline",
       "result": "5,700+ registered users as of November 2026",
@@ -50,29 +51,19 @@ export default {
       "link": "KPass product page"
     },
     "role": "My role",
-    "stack": "Built with",
-    "brawltech": {
-      "screen0": "BrawlTech home screen showing active maps",
-      "screen1": "BrawlTech win-rate rankings for a map",
-      "tagline": "See which brawlers are winning on the maps live now.",
-      "about": "I brought match data from Brawl Stars Lab to a mobile app. Players can check win and pick rates by map before a match and review their own battle history.",
-      "role": "Product planning, interface design, app development and integration with Brawl Stars Lab",
-      "link": "BrawlTech product page"
-    },
-    "zeroshot": {
-      "screen0": "ZeroShot camera with a landscape preview inside the portrait view",
-      "screen1": "ZeroShot shot candidates, with the automatically selected frame",
-      "tagline": "Portrait and landscape in a single shot.",
-      "about": "When you are unsure which orientation you will need, ZeroShot keeps both compositions. The iPhone scores the shots on-device and lets you pick a different frame later.",
-      "role": "Product planning, interface design, camera implementation and image processing",
-      "link": "ZeroShot product page"
-    }
+    "stack": "Built with"
   },
   "products": {
     "title": "More projects",
     "gallery": "Visit App Gallery",
     "apps": "Apps",
     "items": {
+      "brawltech": {
+        "desc": "A Brawl Stars companion for live map win rates and your own battle history."
+      },
+      "zeroshot": {
+        "desc": "An iPhone camera that captures both orientations in one shot and lets you choose the frame later."
+      },
       "juggly": {
         "desc": "Turn free calendar slots into suggestions you can share."
       },
@@ -112,8 +103,8 @@ export default {
     "web": "Web and collaborations"
   },
   "media": {
-    "title": "Game Labs",
-    "lead": "I build and run game-specific sites with guides, databases and tools for comparing stats.",
+    "title": "Website operations",
+    "lead": "I run dozens of websites on games, technology and university life. The Game Labs series alone covers 16 sites, with guides and tools for searching and comparing game data.",
     "hub": "Visit the Game Labs hub",
     "total": "Total page views",
     "live": "Active Game Labs",
@@ -187,7 +178,24 @@ export default {
         "topics": "Early progression, materials and industry"
       }
     },
-    "blog": "Technophere blog"
+    "blog": "Technophere blog",
+    "campus": "Keio Campus Guide"
+  },
+  "ai": {
+    "title": "Running websites with AI agents",
+    "intro": "At Technophere, we call the AI agents that handle recurring work our AI team. On Game Labs, they divide up article checks, updates and reporting.",
+    "check": {
+      "title": "Check articles",
+      "detail": "Agents check official game news and identify guides affected by updates or events."
+    },
+    "edit": {
+      "title": "Review changes",
+      "detail": "Separate agents draft and review changes, checking sources and details before an article is updated."
+    },
+    "report": {
+      "title": "Hand off decisions",
+      "detail": "Results are summarized in Slack. I review items that need an editorial judgment."
+    }
   },
   "story": {
     "title": "About",
