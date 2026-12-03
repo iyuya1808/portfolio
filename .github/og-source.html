@@ -8,33 +8,31 @@
     width: 1200px;
     height: 630px;
     margin: 0;
-    padding: 40px;
-    background: #f1f0ed;
-    color: #f6f5f0;
+    color: #f4faff;
+    background: #135186;
     font-family: "Hiragino Sans", system-ui, sans-serif;
   }
   main {
     height: 100%;
     display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    overflow: hidden;
-    border-radius: 20px;
-    background: #1b314e;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    padding: 64px 74px;
+    background: linear-gradient(90deg, rgb(12 47 80 / .88), rgb(12 47 80 / .64) 35%, transparent 74%),
+      url("../assets/images/flight/sky.webp") 56% 65% / cover;
   }
-  .identity { display: grid; align-content: center; padding: 48px; }
   p, h1 { margin: 0; }
-  h1 { font-size: 78px; line-height: 1.1; font-weight: 600; }
-  .roman { margin-top: 12px; color: #cbd3de; font-size: 30px; font-weight: 600; }
-  .projects { margin-top: 32px; font-size: 22px; }
-  .projects::before { display: block; width: 40px; height: 2px; margin-bottom: 16px; background: #e7af65; content: ""; }
-  img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 47%; }
+  h1 { font-size: 88px; line-height: 1.1; font-weight: 600; }
+  .roman { margin-top: 14px; font-size: 34px; font-weight: 600; }
+  .role { margin-top: 36px; font-size: 23px; }
+  img { width: 100%; transform: rotate(-12deg); filter: drop-shadow(0 10px 12px rgb(13 47 79 / .24)); }
 </style>
 <main>
-  <div class="identity">
+  <div>
     <h1>糸長優矢</h1>
     <p class="roman" lang="en">Yuya Itonaga</p>
-    <p class="projects">アプリ開発・Webサイト運営</p>
+    <p class="role">株式会社Technophere 代表</p>
   </div>
-  <img src="../assets/images/photo/lab-1600.webp" alt="矢上キャンパスのラウンジに座る糸長優矢">
+  <img src="../assets/images/flight/paper-plane.svg" alt="">
 </main>
 </html>

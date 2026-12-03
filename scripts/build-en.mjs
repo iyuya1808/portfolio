@@ -58,7 +58,7 @@ toggle.setAttribute('lang', 'ja');
 toggle.setAttribute('aria-label', '日本語版');
 toggle.querySelector('span').textContent = 'JA';
 
-const relativeToEnglish = (v) => (/^(css|assets)\//.test(v) ? `../${v}` : v);
+const relativeToEnglish = (v) => (/^(css|assets|js)\//.test(v) ? `../${v}` : v);
 for (const [selector, attribute] of [['[src]', 'src'], ['link[href]', 'href']]) {
   for (const element of doc.querySelectorAll(selector)) {
     element.setAttribute(attribute, relativeToEnglish(element.getAttribute(attribute)));
