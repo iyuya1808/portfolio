@@ -16,20 +16,18 @@
     height: 100%;
     display: grid;
     grid-template-columns: 1.05fr .95fr;
-    align-items: center;
-    padding: 64px 74px;
+    align-items: end;
+    padding: 64px 74px 88px;
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: linear-gradient(151deg, #153b66 7%, #135186 50%, #67b7e7 100%);
+    background: linear-gradient(83deg, rgb(9 31 49 / .84), rgb(11 35 54 / .63) 36%, rgb(13 47 74 / .17) 65%, transparent 88%),
+      url("../assets/images/cover/pacific-coast.webp") 62% 54% / cover;
   }
   p, h1 { margin: 0; }
   h1 { font-size: 62px; line-height: 1.1; font-weight: 600; }
   .roman { margin-top: 14px; font-size: 24px; font-weight: 600; }
   .role { margin-top: 36px; font-size: 19px; }
-  .cloud { position: absolute; z-index: -1; pointer-events: none; }
-  .cloud--far { width: 350px; left: 27%; top: 35px; opacity: .40; }
-  .cloud--near { width: 840px; right: -100px; bottom: -135px; }
 
 </style>
 <main>
@@ -38,7 +36,5 @@
     <p class="roman" lang="en">Yuya Itonaga</p>
     <p class="role">株式会社Technophere 代表</p>
   </div>
-  <img class="cloud cloud--far" src="../assets/images/flight/cloud-wisp.webp" alt="">
-  <img class="cloud cloud--near" src="../assets/images/flight/cloud-bank.webp" alt="">
 </main>
 </html>

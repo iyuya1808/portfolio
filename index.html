@@ -15,7 +15,7 @@
   <meta property="og:title" content="糸長優矢（Yuya Itonaga）| Portfolio">
   <meta property="og:description" content="糸長優矢（Yuya Itonaga）のポートフォリオ。株式会社Technophere代表。KPassの開発、Webサイトの運営、Technophereで働くAI社員を紹介します。">
   <meta property="og:url" content="https://technophere.com/portfolio/">
-  <meta property="og:image" content="https://technophere.com/portfolio/assets/images/og-portfolio.png?v=20261204c">
+  <meta property="og:image" content="https://technophere.com/portfolio/assets/images/og-portfolio.png?v=20261204d">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Technophere">
@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&amp;family=Noto+Sans+JP:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261204c">
+  <link rel="stylesheet" href="css/style.css?v=20261204d">
 
 </head>
 <body>
@@ -75,10 +75,12 @@
 
   <main id="main" tabindex="-1">
     <section class="cover" id="cover" aria-labelledby="cover-title">
-      <div class="cover__clouds" aria-hidden="true">
-        <img class="cloud cloud--far" src="assets/images/flight/cloud-wisp.webp" alt="" width="680" height="340">
-        <img class="cloud cloud--near" src="assets/images/flight/cloud-bank.webp" alt="" width="1040" height="509">
-        <img class="cloud cloud--low" src="assets/images/flight/cloud-wisp.webp" alt="" width="680" height="340">
+      <div class="cover__landscape" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 740px) and (orientation: portrait)" srcset="assets/images/cover/pacific-coast-mobile.webp">
+          <img class="cover__photo" src="assets/images/cover/pacific-coast.webp" alt="" width="1536" height="1024" fetchpriority="high">
+        </picture>
+        <img class="cloud" src="assets/images/flight/cloud-wisp.webp" alt="" width="680" height="340">
       </div>
       <div class="cover__identity wrap">
         <div class="cover__nameplate">
@@ -161,7 +163,7 @@
               <h3 data-i18n="products.apps">アプリ</h3>
               <ul class="product-list">
                 <li class="product product--visual">
-                  <img src="assets/images/products/brawltech.png" alt="" width="192" height="192" loading="lazy">
+                  <img src="assets/images/products/brawltech.png?v=20261204d" alt="" width="192" height="192" loading="lazy">
                   <div>
                     <a class="text-link" href="https://app.technophere.com/brawltech/">BrawlTech</a>
                     <p data-i18n="products.items.brawltech.desc">ブロスタのマップ別勝率とプレイヤーの戦績を表示するアプリ。</p>
@@ -520,7 +522,11 @@
           <p data-i18n="story.mentor">Life is Tech!では中高生のiPhoneアプリ開発と、社会人のDXをサポートしています。</p>
           <dl class="profile-stack" id="tools">
             <dt data-i18n="story.tools">主に使う技術</dt>
-            <dd>SwiftUI / Flutter / WordPress / Next.js</dd>
+            <dd>
+              <ul class="profile-stack__list" lang="en">
+                <li>SwiftUI</li><li>Kotlin</li><li>TypeScript</li><li>Next.js</li><li>WordPress</li><li>HTML</li><li>CSS</li>
+              </ul>
+            </dd>
           </dl>
           <details class="disclosure timeline-details">
             <summary>
