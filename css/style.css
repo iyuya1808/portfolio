@@ -472,40 +472,20 @@ a { color: inherit; }
 .arrival-plane {
   position: absolute;
   z-index: 1;
-  top: -12px;
+  top: calc(-.625 * var(--plane-size) - 14px);
   right: var(--arrival-inset);
   width: var(--plane-size);
   visibility: hidden;
   pointer-events: none;
   filter: drop-shadow(0 2px 2px rgb(21 43 70 / .46));
 }
-.landing-spark {
-  position: absolute;
-  z-index: 2;
-  right: calc(var(--arrival-inset) + var(--plane-size) * .85);
-  top: 0;
-  width: 44px;
-  height: 38px;
-  transform: translate(50%, -76%);
-  color: #c5e3ff;
-  opacity: 0;
-  pointer-events: none;
-}
-.landing-spark path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-}
-.landing-spark circle { fill: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
   .has-arrival .arrival-plane {
     visibility: visible;
     animation: paper-landing 1260ms cubic-bezier(.19, .65, .28, 1) both;
   }
-  .has-arrival .landing-spark {
-    transform-origin: 50% 76%;
-    animation: landing-spark 440ms cubic-bezier(.17, .66, .37, 1) 1090ms both;
+  .has-arrival .contact__form::before {
+    animation: landing-light 720ms ease-out 1090ms both;
   }
 }
 @keyframes paper-landing {
@@ -515,29 +495,40 @@ a { color: inherit; }
   87%, 100% { transform: translate(0, 0) rotate(-24deg) scaleX(-1); opacity: 1; }
   94% { transform: translate(0, -3px) rotate(-21deg) scaleX(-1); opacity: 1; }
 }
-@keyframes landing-spark {
-  0% { opacity: 0; transform: translate(50%, -76%) scale(.4); }
-  22% { opacity: 1; }
-  100% { opacity: 0; transform: translate(50%, -76%) scale(1.35); }
+@keyframes landing-light {
+  0% { opacity: 0; box-shadow: 0 0 0 0 #a7d5ff; }
+  18% { opacity: 1; box-shadow: 0 0 0 2px #a7d5ff, 0 0 12px 2px rgb(167 213 255 / .32); }
+  100% { opacity: 0; box-shadow: 0 0 0 7px transparent, 0 0 17px 5px transparent; }
 }
 .contact h2 { margin-bottom: 12px; }
 .contact p { max-width: 48em; color: var(--night-muted); }
 .contact__form {
   --arrival-inset: clamp(52px, 8vw, 110px);
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   width: 100%;
   min-height: 58px;
-  margin-top: 22px;
+  margin-top: clamp(32px, 3vw, 38px);
   padding: 12px clamp(14px, 2.5vw, 24px);
   border-radius: 7px;
   background: var(--night-text);
   color: var(--night);
   text-decoration: none;
   font-weight: 700;
+}
+.contact__form::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at calc(100% - var(--arrival-inset)) 0%, #a8d3fb, #d4e8fb 46%, #e8f2fc 100%);
+  opacity: 0;
+  pointer-events: none;
 }
 .contact__form::after {
   content: "";
