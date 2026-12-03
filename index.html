@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>糸長優矢（Yuya Itonaga）| Portfolio</title>
-  <meta name="description" content="糸長優矢（Yuya Itonaga）のポートフォリオ。株式会社Technophere代表。KPassの開発、Webサイトの運営、AIを使った編集業務を紹介します。">
+  <meta name="description" content="糸長優矢（Yuya Itonaga）のポートフォリオ。株式会社Technophere代表。KPassの開発、Webサイトの運営、Technophereで働くAI社員を紹介します。">
   <link rel="canonical" href="https://technophere.com/portfolio/">
   <link rel="alternate" hreflang="ja" href="https://technophere.com/portfolio/">
   <link rel="alternate" hreflang="en" href="https://technophere.com/portfolio/en/">
@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="糸長優矢（Yuya Itonaga）| Portfolio">
-  <meta property="og:description" content="糸長優矢（Yuya Itonaga）のポートフォリオ。株式会社Technophere代表。KPassの開発、Webサイトの運営、AIを使った編集業務を紹介します。">
+  <meta property="og:description" content="糸長優矢（Yuya Itonaga）のポートフォリオ。株式会社Technophere代表。KPassの開発、Webサイトの運営、Technophereで働くAI社員を紹介します。">
   <meta property="og:url" content="https://technophere.com/portfolio/">
   <meta property="og:image" content="https://technophere.com/portfolio/assets/images/og-portfolio.png?v=20261203j">
   <meta property="og:image:width" content="1200">
@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;family=Murecho:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261203k">
+  <link rel="stylesheet" href="css/style.css?v=20261203l">
 
 </head>
 <body>
@@ -65,6 +65,7 @@
       <nav class="site-nav" aria-label="メインナビゲーション" data-i18n-aria="nav.label">
         <a href="#works" data-i18n="nav.works">アプリ開発</a>
         <a href="#media" data-i18n="nav.media">Web運営</a>
+        <a href="#ai-team" data-i18n="nav.ai">AI社員</a>
         <a href="#story" data-i18n="nav.story">経歴</a>
         <a href="#contact" data-i18n="nav.contact">連絡先</a>
       </nav>
@@ -88,9 +89,13 @@
           </div>
         </div>
       </div>
-      <div class="cover__flight" aria-hidden="true">
-        <img class="paper-plane" src="assets/images/flight/paper-plane.svg" alt="" width="240" height="150">
+      <div class="cover__airspace" aria-hidden="true">
+        <svg class="flight-trail" width="100%" height="100%" focusable="false"><path/></svg>
+        <div class="cover__flight">
+          <img class="paper-plane" src="assets/images/flight/paper-plane.svg" alt="" width="240" height="150">
+        </div>
       </div>
+      <button class="cloud-toggle" type="button" aria-label="雲の動き" aria-pressed="true" data-i18n-aria="cover.clouds" hidden></button>
     </section>
 
     <nav class="work-index wrap" aria-labelledby="work-index-title">
@@ -105,7 +110,7 @@
         <li>
           <a href="#media">
             <span class="work-index__label" data-i18n="media.title">Webサイト運営</span>
-            <span class="work-index__description" data-i18n="cover.web">攻略Lab・テクログの運営とAI社員の活用</span>
+            <span class="work-index__description" data-i18n="cover.web">攻略Lab・テクログなどの運営</span>
           </a>
         </li>
       </ul>
@@ -135,8 +140,12 @@
           <a href="https://app.technophere.com/kpass/" class="text-link" data-i18n="works.kpass.link">KPassの公式ページ</a>
         </div>
         <div class="work__screens">
-          <img src="assets/images/works/home-2026-12.webp" alt="KPassのホーム画面。今日の授業と課題チェック" width="1206" height="2622" data-i18n-alt="works.kpass.screen0" loading="lazy">
-          <img src="assets/images/works/assignments-2026-12.webp" alt="KPassの課題チェック。締切が近い順に並ぶ" width="1206" height="2622" loading="lazy" data-i18n-alt="works.kpass.screen1">
+          <div class="iphone">
+            <img src="assets/images/works/home-2026-12.webp" alt="KPassのホーム画面。今日の授業と課題チェック" width="1206" height="2622" data-i18n-alt="works.kpass.screen0" loading="lazy">
+          </div>
+          <div class="iphone">
+            <img src="assets/images/works/assignments-2026-12.webp" alt="KPassの課題チェック。締切が近い順に並ぶ" width="1206" height="2622" loading="lazy" data-i18n-alt="works.kpass.screen1">
+          </div>
         </div>
       </article>
 
@@ -244,27 +253,6 @@
             <p class="media-note" data-i18n="media.note">PVはGA4で集計。対象は攻略Lab 11サイト、攻略Labの公式ハブ、テクログ、App Galleryの計14サイトです。</p>
           </div>
         </div>
-
-        <section class="ai-editorial" id="ai-team" aria-labelledby="ai-team-title">
-          <div class="ai-editorial__intro">
-            <h3 id="ai-team-title" data-i18n="ai.title">AI社員の担当業務</h3>
-            <p data-i18n="ai.intro">攻略Labでは、編集業務の一部をAIエージェント（AI社員）が担当しています。</p>
-          </div>
-          <dl class="ai-team__tasks">
-            <div>
-              <dt data-i18n="ai.check.title">記事の点検</dt>
-              <dd data-i18n="ai.check.detail">公式のゲーム情報を調べ、アップデートやイベントで内容が古くなった記事を探します。</dd>
-            </div>
-            <div>
-              <dt data-i18n="ai.edit.title">修正案のレビュー</dt>
-              <dd data-i18n="ai.edit.detail">執筆とレビューを別のAIが担当し、出典や記述を確認してから更新します。</dd>
-            </div>
-            <div>
-              <dt data-i18n="ai.report.title">報告と引き継ぎ</dt>
-              <dd data-i18n="ai.report.detail">作業結果はSlackにまとまり、編集方針などの判断が必要な項目は私が確認します。</dd>
-            </div>
-          </dl>
-        </section>
 
         <div class="lab-heading">
           <h3 data-i18n="media.sites">ゲーム別の攻略Lab</h3>
@@ -469,6 +457,33 @@
       </div>
     </section>
 
+    <section class="wrap chapter ai-team" id="ai-team" aria-labelledby="ai-team-title">
+      <div class="section-head">
+        <div>
+          <h2 id="ai-team-title" data-i18n="ai.title">TechnophereのAI社員</h2>
+          <p class="section-intro" data-i18n="ai.intro">Technophereでは、部門ごとのAIエージェント（AI社員）が日々の業務に参加しています。調査や下書き、確認が必要な項目の整理を任せ、承認や判断が必要な場面は人が引き継ぎます。</p>
+        </div>
+      </div>
+      <dl class="ai-team__tasks">
+        <div>
+          <dt data-i18n="ai.editorial.title">編集</dt>
+          <dd data-i18n="ai.editorial.detail">攻略Labの記事を点検し、公式情報をもとに修正案をつくります。出典や記述は別のAIが確認します。</dd>
+        </div>
+        <div>
+          <dt data-i18n="ai.marketing.title">マーケティング</dt>
+          <dd data-i18n="ai.marketing.detail">アプリやメディアを紹介するSNS投稿の下書きを作り、配信予定を整理します。</dd>
+        </div>
+        <div>
+          <dt data-i18n="ai.analytics.title">分析</dt>
+          <dd data-i18n="ai.analytics.detail">アクセスや収益、SNSの数字を確認し、変化を追えるようにまとめます。</dd>
+        </div>
+        <div>
+          <dt data-i18n="ai.accounting.title">経理</dt>
+          <dd data-i18n="ai.accounting.detail">請求書の支払期限や書類の提出期限を整理し、確認が必要なものを引き継ぎます。</dd>
+        </div>
+      </dl>
+    </section>
+
     <section class="wrap chapter" id="story">
       <div class="section-head">
         <h2 data-i18n="story.title">プロフィール</h2>
@@ -541,6 +556,6 @@
       </ul>
     </div>
   </footer>
-  <script src="js/flight.js?v=20261203k" defer></script>
+  <script src="js/flight.js?v=20261203l" defer></script>
 </body>
 </html>

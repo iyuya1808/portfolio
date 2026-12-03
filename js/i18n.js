@@ -22,11 +22,12 @@ export default {
     now: 'Third-year, Department of System Design Engineering, Keio University'
   },
   "meta": {
-    "description": "Portfolio of Yuya Itonaga, founder of Technophere Inc. Projects include KPass, website operations and AI-assisted editorial work."
+    "description": "Portfolio of Yuya Itonaga, founder of Technophere Inc. Projects include KPass, website operations and Technophere’s AI team."
   },
   "nav": {
-    "works": "App development",
+    "works": "Apps",
     "media": "Websites",
+    "ai": "AI team",
     "story": "About",
     "contact": "Contact",
     "label": "Main navigation",
@@ -39,7 +40,8 @@ export default {
     "index": "Projects and operations",
     "location": "Keio University, Yagami Campus",
     "kpass": "Timetable and assignment management for Keio students",
-    "web": "Game Labs, the Technophere blog and AI-assisted editing"
+    "web": "Game Labs, the Technophere blog and other publications",
+    "clouds": "Cloud motion"
   },
   "disclosure": {
     "list": "View list",
@@ -183,19 +185,23 @@ export default {
     "campus": "Keio Campus Guide"
   },
   "ai": {
-    "title": "Editorial tasks handled by AI agents",
-    "intro": "AI agents handle some of the recurring editorial work on Game Labs.",
-    "check": {
-      "title": "Article checks",
-      "detail": "Agents check official game news and identify guides affected by updates or events."
+    "title": "Technophere’s AI team",
+    "intro": "AI agents work alongside people across Technophere. They research, draft and flag items that need attention. People handle approvals and decisions.",
+    "editorial": {
+      "title": "Editorial",
+      "detail": "Agents check Game Labs articles and draft updates using official sources. A separate agent reviews the sources and wording."
     },
-    "edit": {
-      "title": "Review of proposed edits",
-      "detail": "Separate agents draft and review changes, checking sources and details before an article is updated."
+    "marketing": {
+      "title": "Marketing",
+      "detail": "Agents draft social posts about apps and publications and organize the posting schedule."
     },
-    "report": {
-      "title": "Reporting and handoff",
-      "detail": "Results are summarized in Slack. I review items that need an editorial judgment."
+    "analytics": {
+      "title": "Analytics",
+      "detail": "Agents review traffic, revenue and social metrics and summarize what has changed."
+    },
+    "accounting": {
+      "title": "Accounting",
+      "detail": "Agents track invoice and paperwork deadlines and flag items that need a human review."
     }
   },
   "story": {
