@@ -153,9 +153,9 @@ a { color: inherit; }
 }
 .work--kpass { --screen: #e7eaf6; }
 
-.product-groups { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 24px 28px; }
+.product-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; }
 .product-group { min-width: 0; }
-.product-group h3, .lab-heading h3 { font-size: 1.14rem; }
+.product-group h3, .lab-heading h3, .ai-editorial h3 { font-size: 1.14rem; }
 .product-list, .lab-list, .contact__links { list-style: none; margin: 12px 0 0; padding: 0; }
 .product {
   display: grid;
@@ -199,7 +199,6 @@ a { color: inherit; }
 .stats small { margin-left: 5px; color: var(--night-muted); font-size: .8rem; font-weight: 400; }
 .media-note { margin-top: 13px; }
 .lab-heading { margin-top: 33px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; }
-.lab-heading p { font-size: .82rem; color: var(--night-muted); }
 .lab-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; }
 .lab {
   display: grid;
@@ -214,16 +213,25 @@ a { color: inherit; }
 .lab p { color: var(--night-muted); }
 .media-links { display: flex; flex-wrap: wrap; gap: 12px 25px; margin-top: 20px; }
 
-.ai-team {
+.ai-editorial {
   display: grid;
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-  gap: 20px clamp(20px, 5vw, 64px);
+  gap: 16px clamp(20px, 5vw, 64px);
+  margin-top: 32px;
+  padding: 20px 0;
+  border-top: 1px solid var(--rule);
 }
-.ai-team > p { color: var(--muted); }
-.ai-team__tasks > div { padding: 12px 0; border-top: 1px solid var(--rule); }
+.ai-editorial__intro p { margin-top: 8px; color: var(--night-muted); }
+.ai-team__tasks > div + div { padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--rule); }
 .ai-team__tasks dt { font-weight: 700; }
-.ai-team__tasks dd { margin-top: 3px; color: var(--muted); font-size: .9rem; }
-#products { padding-top: 0; }
+.ai-team__tasks dd { margin-top: 3px; color: var(--night-muted); font-size: .9rem; }
+.work-details { margin-top: 18px; border-block: 1px solid var(--rule); }
+.work-details > summary { cursor: pointer; font-weight: 700; padding-block: 11px; }
+.work-details[open] { padding-bottom: 12px; }
+.work-details .product-groups { margin-top: 12px; }
+.work-details > .text-link { display: inline-block; margin-top: 8px; }
+.product-list--web { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.media .product p { color: var(--night-muted); }
 
 .story-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(22px, 6vw, 84px); align-items: start; }
 .portrait img { width: 100%; }
@@ -247,16 +255,13 @@ a { color: inherit; }
 .site-footer { padding-block: 20px; font-size: .82rem; color: var(--muted); }
 
 @media (max-width: 900px) {
-  .product-groups { grid-template-columns: 1fr 1fr; }
-  .product-group:last-child { grid-column: 1 / -1; }
-  .product-group:last-child .product-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
   .lab-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 740px) {
   .site-header__inner { justify-content: space-between; gap: 0 9px; min-height: 0; }
   .site-nav { order: 1; flex-basis: 100%; justify-content: space-between; gap: 0 9px; margin: 0; border-top: 1px solid var(--rule); font-size: .82rem; }
-  .cover, .work, .media-grid, .ai-team, .story-grid, .contact__inner { grid-template-columns: minmax(0, 1fr); }
+  .cover, .work, .media-grid, .ai-editorial, .story-grid, .contact__inner { grid-template-columns: minmax(0, 1fr); }
   .cover { gap: 14px; padding-block: 32px; }
   .cover__bio { padding-left: 12px; }
   .work__identity { margin-bottom: 12px; }
@@ -267,7 +272,7 @@ a { color: inherit; }
 }
 
 @media (max-width: 470px) {
-  .product-groups, .product-group:last-child .product-list { grid-template-columns: minmax(0, 1fr); }
+  .product-groups, .product-list--web { grid-template-columns: minmax(0, 1fr); }
   .lab { grid-template-columns: 30px minmax(0, 1fr); gap: 6px; }
   .lab p { font-size: .82rem; }
 }

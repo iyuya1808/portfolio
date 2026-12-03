@@ -25,9 +25,8 @@ export default {
     "description": "Yuya Itonaga, founder of Technophere Inc. I build KPass for Keio students and run dozens of websites with help from AI agents."
   },
   "nav": {
-    "works": "KPass",
+    "works": "App development",
     "media": "Websites",
-    "ai": "AI team",
     "story": "About",
     "contact": "Contact",
     "label": "Main navigation",
@@ -37,11 +36,11 @@ export default {
   "cover": {
     "statement": "I build KPass and run dozens of websites.",
     "role": "Founder of Technophere Inc.",
-    "sub": "I study system design engineering at Keio University. At Technophere, I use AI agents to help review and update articles."
+    "sub": "System design engineering student at Keio University"
   },
   "works": {
+    "title": "App development",
     "kpass": {
-      "identity": "An app for Keio students",
       "screen0": "KPass home screen showing today’s classes and assignment checklist",
       "screen1": "KPass assignment checklist sorted by deadline",
       "result": "5,700+ registered users as of November 2026",
@@ -54,7 +53,7 @@ export default {
     "stack": "Built with"
   },
   "products": {
-    "title": "More projects",
+    "title": "More apps and Mac tools",
     "gallery": "Visit App Gallery",
     "apps": "Apps",
     "items": {
@@ -85,10 +84,6 @@ export default {
       "mimishare": {
         "desc": "Rent a theme park headband for the day. I built booking and checkout."
       },
-      "campus": {
-        "name": "Keio Campus Guide",
-        "desc": "A guide to Keio’s academic calendar, campuses and student clubs."
-      },
       "alg": {
         "desc": "A WordPress plugin for creating app store links in the block editor."
       },
@@ -100,18 +95,17 @@ export default {
       }
     },
     "mac": "Mac tools",
-    "web": "Web and collaborations"
+    "web": "Other web projects and tools"
   },
   "media": {
     "title": "Website operations",
-    "lead": "I run dozens of websites on games, technology and university life. The Game Labs series alone covers 16 sites, with guides and tools for searching and comparing game data.",
+    "lead": "I run sites on games, technology and university life. For Game Labs, I build game-specific guides and tools for searching and comparing game data.",
     "hub": "Visit the Game Labs hub",
     "total": "Total page views",
     "live": "Active Game Labs",
     "peak": "Peak monthly page views",
     "note": "GA4 page views cover 14 sites: 11 Game Labs, the Game Labs hub, the Technophere blog and App Gallery.",
     "sites": "Guides by game",
-    "sort": "Oldest first",
     "labs": {
       "brawlstars": {
         "name": "Brawl Stars Lab",
@@ -182,8 +176,8 @@ export default {
     "campus": "Keio Campus Guide"
   },
   "ai": {
-    "title": "Running websites with AI agents",
-    "intro": "At Technophere, we call the AI agents that handle recurring work our AI team. On Game Labs, they divide up article checks, updates and reporting.",
+    "title": "Editing with AI agents",
+    "intro": "On Game Labs, our AI team handles recurring editorial work.",
     "check": {
       "title": "Check articles",
       "detail": "Agents check official game news and identify guides affected by updates or events."
