@@ -188,23 +188,25 @@ export default {
   },
   "ai": {
     "title": "AI team",
-    "intro": "AI agents work alongside people across Technophere. They research, draft and flag items that need attention. People handle approvals and decisions.",
-    "editorial": {
-      "title": "Editorial",
-      "detail": "Agents check Game Labs articles and draft updates using official sources. A separate agent reviews the sources and wording."
+    "intro": "At Technophere, we use AI to build our apps and websites and run them day to day. It speeds up research, prototyping and repetitive work so we can spend more time improving our products.",
+    "development": {
+      "title": "Development",
+      "detail": "We use AI to refine requirements, prototype interfaces, write code and create tests. We choose tools for each task so we can try improvements sooner."
     },
-    "marketing": {
-      "title": "Marketing",
-      "detail": "Agents draft social posts about apps and publications and organize the posting schedule."
+    "operations": {
+      "title": "Operations",
+      "detail": "We use AI to check articles, draft social posts, analyze traffic and track accounting deadlines. It reduces recurring work across departments and flags items that need a person’s attention."
     },
-    "analytics": {
-      "title": "Analytics",
-      "detail": "Agents review traffic, revenue and social metrics and summarize what has changed."
+    "review": {
+      "title": "Human review",
+      "detail": "To protect quality and security, I review code changes, test results, permissions and data handling before release. People make decisions that require approval, such as external communications and payments."
     },
-    "accounting": {
-      "title": "Accounting",
-      "detail": "Agents track invoice and paperwork deadlines and flag items that need a human review."
-    }
+    "metric": {
+      "label": "Tracked tokens over 30 days",
+      "value": "≈33 billion",
+      "note": "December 2026 snapshot. Local tracking covers supported services and includes cache usage."
+    },
+    "tools": "AI tools we use"
   },
   "story": {
     "title": "About",

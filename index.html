@@ -15,7 +15,7 @@
   <meta property="og:title" content="糸長優矢（Yuya Itonaga）| Portfolio">
   <meta property="og:description" content="糸長優矢（Yuya Itonaga）のポートフォリオ。株式会社Technophere代表。KPassの開発、Webサイトの運営、Technophereで働くAI社員を紹介します。">
   <meta property="og:url" content="https://technophere.com/portfolio/">
-  <meta property="og:image" content="https://technophere.com/portfolio/assets/images/og-portfolio.png?v=20261203n">
+  <meta property="og:image" content="https://technophere.com/portfolio/assets/images/og-portfolio.png?v=20261204c">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Technophere">
@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&amp;family=Noto+Sans+JP:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261204b">
+  <link rel="stylesheet" href="css/style.css?v=20261204c">
 
 </head>
 <body>
@@ -88,12 +88,6 @@
             <p class="cover__role" data-i18n="cover.role">株式会社Technophere 代表</p>
             <p class="cover__sub" data-i18n-html="cover.sub">慶應義塾大学 理工学部 <wbr><span class="cover__department">システムデザイン工学科</span></p>
           </div>
-        </div>
-      </div>
-      <div class="cover__airspace" aria-hidden="true">
-        <svg class="flight-trail" width="100%" height="100%" focusable="false"><path/></svg>
-        <div class="cover__flight">
-          <img class="paper-plane" src="assets/images/flight/paper-plane.svg" alt="" width="240" height="150">
         </div>
       </div>
       <button class="cloud-toggle" type="button" aria-label="雲の動き" aria-pressed="true" data-i18n-aria="cover.clouds" hidden></button>
@@ -478,27 +472,38 @@
       <div class="section-head">
         <div>
           <h2 id="ai-team-title" data-i18n="ai.title">AI社員</h2>
-          <p class="section-intro" data-i18n="ai.intro">Technophereでは、部門ごとのAIエージェント（AI社員）が日々の業務に参加しています。調査や下書き、確認が必要な項目の整理を任せ、承認や判断が必要な場面は人が引き継ぎます。</p>
+          <p class="section-intro" data-i18n="ai.intro">Technophereでは、アプリやWebサイトの開発から日々の運営までAIを組み込んでいます。調査や試作を早め、定型作業を減らすことで、改善に時間を使えるようにしています。</p>
         </div>
       </div>
-      <dl class="ai-team__tasks">
-        <div>
-          <dt data-i18n="ai.editorial.title">編集</dt>
-          <dd data-i18n="ai.editorial.detail">攻略Labの記事を点検し、公式情報をもとに修正案をつくります。出典や記述は別のAIが確認します。</dd>
+      <div class="ai-team__layout">
+        <dl class="ai-team__tasks">
+          <div>
+            <dt data-i18n="ai.development.title">開発</dt>
+            <dd data-i18n="ai.development.detail">仕様の整理、UIの試作、実装、テストの作成までAIを使います。複数のツールを使い分け、改善案をすばやく試します。</dd>
+          </div>
+          <div>
+            <dt data-i18n="ai.operations.title">運営</dt>
+            <dd data-i18n="ai.operations.detail">記事の点検、SNS投稿の下書き、アクセス分析、経理の期限管理にAIを活用しています。部門ごとに繰り返しの作業を減らし、確認が必要なものを人に引き継ぎます。</dd>
+          </div>
+          <div>
+            <dt data-i18n="ai.review.title">人によるレビュー</dt>
+            <dd data-i18n="ai.review.detail">品質とセキュリティを保つため、リリース前には私がコードの差分とテスト結果を確認し、権限やデータの取り扱いも点検します。外部連絡や支払いなど、承認が必要な判断も人が行います。</dd>
+          </div>
+        </dl>
+        <div class="ai-team__practice">
+          <div class="ai-team__metric">
+            <span class="ai-team__metric-label" data-i18n="ai.metric.label">30日間の追跡対象トークン</span>
+            <strong class="ai-team__number" data-i18n="ai.metric.value">約330億</strong>
+            <p data-i18n="ai.metric.note">2026年12月の記録。計測対象サービスのローカル集計で、キャッシュ利用を含みます。</p>
+          </div>
+          <div class="ai-team__tools">
+            <h3 data-i18n="ai.tools">使用しているAIツール</h3>
+            <ul lang="en">
+              <li>Claude Code</li><li>Codex</li><li>Antigravity</li><li>Cursor</li><li>Grok</li><li>Kiro</li><li>GitHub Copilot</li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <dt data-i18n="ai.marketing.title">マーケティング</dt>
-          <dd data-i18n="ai.marketing.detail">アプリやメディアを紹介するSNS投稿の下書きを作り、配信予定を整理します。</dd>
-        </div>
-        <div>
-          <dt data-i18n="ai.analytics.title">分析</dt>
-          <dd data-i18n="ai.analytics.detail">アクセスや収益、SNSの数字を確認し、変化を追えるようにまとめます。</dd>
-        </div>
-        <div>
-          <dt data-i18n="ai.accounting.title">経理</dt>
-          <dd data-i18n="ai.accounting.detail">請求書の支払期限や書類の提出期限を整理し、確認が必要なものを引き継ぎます。</dd>
-        </div>
-      </dl>
+      </div>
     </section>
 
     <section class="wrap chapter" id="story">
@@ -576,7 +581,7 @@
       </ul>
     </div>
   </footer>
-  <script src="js/flight.js?v=20261204b" defer></script>
+  <script src="js/clouds.js?v=20261204c" defer></script>
   <script src="js/disclosure.js?v=20261203m" defer></script>
 </body>
 </html>
