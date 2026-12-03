@@ -187,7 +187,7 @@ export default {
     "campusDescription": "Campus facilities, directions and information for student life."
   },
   "ai": {
-    "title": "Technophere’s AI team",
+    "title": "AI team",
     "intro": "AI agents work alongside people across Technophere. They research, draft and flag items that need attention. People handle approvals and decisions.",
     "editorial": {
       "title": "Editorial",

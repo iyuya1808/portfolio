@@ -167,7 +167,7 @@ a { color: inherit; }
 .cover__flight {
   position: absolute;
   top: clamp(183px, 43svh, 382px);
-  left: 71%;
+  left: 66%;
   width: var(--plane-size);
   aspect-ratio: 8 / 5;
 }
@@ -258,11 +258,6 @@ a { color: inherit; }
   text-wrap: balance;
 }
 .section-head h2:lang(en), .contact h2:lang(en) { letter-spacing: -.025em; }
-.ai-team h2 {
-  font-size: clamp(1.68rem, 3.65vw, 3.15rem);
-  letter-spacing: .006em;
-  line-height: 1.32;
-}
 .section-intro { max-width: 46em; margin-top: 16px; }
 .text-link {
   color: var(--blue);
@@ -564,7 +559,6 @@ a { color: inherit; }
   .cloud--low { width: min(44vw, 390px); bottom: -21%; }
 }
 @media (max-width: 470px) {
-  .ai-team h2 { font-size: clamp(1.4rem, 7vw, 1.68rem); }
   .work-index ul, .product-groups, .product-list--web, .ai-team__tasks { grid-template-columns: minmax(0, 1fr); }
   .work-index a { border-top: 1px solid var(--rule); border-radius: 0; padding-inline: 0; }
   .lab__link { grid-template-columns: 28px minmax(0, 1fr); padding: 8px; }

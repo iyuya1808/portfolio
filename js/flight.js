@@ -12,7 +12,6 @@
   const clamp = (value) => Math.max(0, Math.min(1, value));
   const radiansToDegrees = 180 / Math.PI;
   const noseTilt = Math.atan2(47, 105) * radiansToDegrees;
-  const loopEnd = .79;
 
   let frame = 0;
   let route;
@@ -20,44 +19,27 @@
   let cloudsEnabled = true;
 
   function measure() {
-    const bounds = perch.getBoundingClientRect();
-    const width = cover.clientWidth;
-    const height = window.innerHeight;
+    const { width } = perch.getBoundingClientRect();
+    const x = perch.offsetLeft + width / 2;
+    const distance = cover.clientWidth + width - x;
+    const climb = Math.min(44, distance * .18);
     route = {
-      x: perch.offsetLeft + bounds.width / 2,
-      y: perch.offsetTop + bounds.height / 2,
-      radius: Math.min(77, width * .088, height * .074),
-      drift: width * .038,
-      exit: width + bounds.width,
-      duration: Math.min(cover.offsetHeight * .62, 490),
+      x,
+      y: perch.offsetTop + perch.offsetHeight / 2,
+      distance,
+      climb,
+      angle: noseTilt - Math.atan2(climb, distance) * radiansToDegrees,
+      duration: Math.min(cover.offsetHeight * .36, 210),
+      cloudLimit: Math.min(cover.offsetHeight * .62, 490),
     };
   }
 
-  function flightPoint(progress) {
-    const { x, y, radius, drift, exit } = route;
-    if (progress <= loopEnd) {
-      const fraction = progress / loopEnd;
-      const theta = fraction * 2 * Math.PI;
-      return {
-        x: x + radius * Math.sin(theta) + drift * fraction,
-        y: y + radius * (Math.cos(theta) - 1),
-        dx: radius * 2 * Math.PI * Math.cos(theta) + drift,
-        dy: -radius * 2 * Math.PI * Math.sin(theta),
-      };
-    }
-    const fraction = (progress - loopEnd) / (1 - loopEnd);
-    return { x: x + drift + (exit - x - drift) * fraction, y, dx: exit - x - drift, dy: 0 };
-  }
-
   function drawTrail(progress) {
-    const start = Math.max(0, progress - .23);
-    const end = Math.max(0, progress - .033);
-    const path = Array.from({ length: 17 }, (_, index) => {
-      const point = flightPoint(start + (end - start) * index / 16);
-      return `${index ? 'L' : 'M'}${point.x.toFixed(1)} ${point.y.toFixed(1)}`;
-    });
-    trail.setAttribute('d', path.join(' '));
-    trail.style.opacity = Math.min(1, progress * 9, (1 - progress) * 8);
+    const { x, y, distance, climb } = route;
+    const end = Math.max(0, progress - 19 / distance);
+    const start = Math.max(0, end - Math.min(70, distance * .3) / distance);
+    trail.setAttribute('d', `M${x + distance * start} ${y - climb * start} L${x + distance * end} ${y - climb * end}`);
+    trail.style.opacity = Math.min(.85, progress * 5, (1 - progress) * 5);
   }
 
   function render() {
@@ -66,17 +48,16 @@
 
     const scroll = Math.max(0, window.scrollY);
     const progress = clamp(scroll / route.duration);
-    clouds.style.transform = `translateY(${Math.min(scroll, route.duration) * .72}px)`;
+    clouds.style.transform = `translateY(${Math.min(scroll, route.cloudLimit) * .72}px)`;
     if (progress === 1) {
       airspace.style.visibility = 'hidden';
       return;
     }
 
     airspace.style.visibility = '';
-    airspace.style.transform = `translateY(${scroll * .87}px)`;
-    const { x, y, dx, dy } = flightPoint(progress);
-    const heading = Math.atan2(dy, dx) * radiansToDegrees;
-    plane.style.transform = `translate3d(${x - route.x}px, ${y - route.y}px, 0) rotate(${heading + noseTilt}deg)`;
+    airspace.style.transform = `translateY(${scroll}px)`;
+    const { distance, climb, angle } = route;
+    plane.style.transform = `translate3d(${distance * progress}px, ${-climb * progress}px, 0) rotate(${angle}deg)`;
     drawTrail(progress);
   }
 
