@@ -1,125 +1,209 @@
-/* ============================================================
-   英語の辞書。日本語は HTML がソース。ページには読み込まず、
-   scripts/build-en.mjs が en/index.html を作るときにだけ使う。
-   ============================================================ */
-(function () {
-  var EN = {
-    meta: { description: 'Portfolio of Yuya Itonaga, third-year engineering student at Keio University and head of Technophere Inc. Started writing game guides in junior high; the media he runs has passed 20 million page views. Builds apps like BrawlTech, KPass and ZeroShot, and WordPress plugins.' },
-    nav: { top: 'Back to top', chapters: 'Chapters', menu: 'Menu', story: 'Beginnings', works: 'Work', media: 'Game Labs', tools: 'Tools', contact: 'Contact' },
-    cover: {
-      statement: 'Write it, build it, ship it.',
-      sub: 'I started writing game guides in junior high. The media I run has passed 20 million page views, and I build apps too.',
-      role: 'Third-year, Faculty of Science and Technology, Keio University / Head of Technophere Inc.',
-      cue: 'Scroll'
+// 英語版生成時に使う辞書。公開ページでは読み込まない。
+export default {
+  tl: {
+    '2018_04': 'Enrolled at Keio Shonan Fujisawa Junior High School',
+    '2021_01': 'Started running several game strategy sites on <a href="https://gamerch.com/" target="_blank" rel="noopener noreferrer">Gamerch</a>',
+    '2021_04': 'Enrolled at Keio Shonan Fujisawa Senior High School',
+    '2022_02': 'Wrote 100+ articles as a contract writer for <a href="https://gamepedia.jp/" target="_blank" rel="noopener noreferrer">Gamepedia</a>',
+    '2023_08': 'Founded Technophere',
+    '2024_03': "Won the Principal's Award for a school film shot with drones",
+    '2024_04': 'Enrolled at Keio University, Faculty of Science and Technology',
+    '2024_06': 'Started an internship at Taiziii, a startup',
+    '2025_08': 'Released BrawlTech, a Brawl Stars strategy app',
+    '2025_09': 'Started building websites for businesses',
+    '2025_12': 'Released KPass, a study app for Keio students',
+    '2026_04': 'Started as a DX mentor at Life is Tech!',
+    '2026_07a': 'Started as an iPhone app development mentor for teens at Life is Tech! (100+ hours of training)',
+    '2026_07b': 'Appointed Google AI Student Ambassador',
+    '2026_10': 'Incorporated as Technophere Inc.',
+    '2026_10b': 'Reached the final stage of the <a href="https://odhackathon.metro.tokyo.lg.jp/" target="_blank" rel="noopener noreferrer">Tokyo Open Data Hackathon 2026</a> (developer)',
+    '2026_10c': 'Won the Audience Award (1st in participant votes) at <a href="https://jphacks.com/" target="_blank" rel="noopener noreferrer">JPHACKS 2026</a> (developer)',
+    nowYear: 'Now',
+    now: 'Third-year, Department of System Design Engineering, Keio University'
+  },
+  "meta": {
+    "description": "Portfolio of Yuya Itonaga, founder of Technophere Inc. and developer of KPass, BrawlTech and ZeroShot. I also run the Game Labs guide sites."
+  },
+  "nav": {
+    "works": "Work",
+    "media": "Game Labs",
+    "story": "About",
+    "contact": "Contact",
+    "label": "Main navigation",
+    "language": "English version",
+    "skip": "Skip to content"
+  },
+  "cover": {
+    "statement": "I build apps and run game guide sites.",
+    "role": "Founder of Technophere Inc.",
+    "sub": "I study system design engineering at Keio University. I take apps like KPass from the initial idea through design, release and day-to-day operation."
+  },
+  "works": {
+    "title": "Selected work",
+    "kpass": {
+      "screen0": "KPass home screen showing today’s classes and assignment checklist",
+      "screen1": "KPass assignment checklist sorted by deadline",
+      "result": "5,700+ registered users as of November 2026",
+      "tagline": "Timetables and assignments in one place for Keio students.",
+      "about": "Students used to check several sites and documents to find classes, assignments and rooms. KPass brings them together, with K-LMS imports for timetables and assignments on iPhone.",
+      "role": "Product planning, interface design, iOS and Android development, operations",
+      "link": "KPass product page"
     },
-    story: {
-      title: 'Beginnings',
-      p1: 'In 2021 I started writing strategy guides for people stuck on the same game as me. In August 2023, in my last year of high school, I founded Technophere, and in October 2026 it became Technophere Inc. Design, implementation, store release and improving things after launch: I do it with my own hands.',
-      photoAlt: 'Yuya Itonaga sitting on a bench in the lounge at Keio Yagami Campus'
+    "role": "My role",
+    "stack": "Built with",
+    "brawltech": {
+      "screen0": "BrawlTech home screen showing active maps",
+      "screen1": "BrawlTech win-rate rankings for a map",
+      "tagline": "See which brawlers are winning on the maps live now.",
+      "about": "I brought match data from Brawl Stars Lab to a mobile app. Players can check win and pick rates by map before a match and review their own battle history.",
+      "role": "Product planning, interface design, app development and integration with Brawl Stars Lab",
+      "link": "BrawlTech product page"
     },
-    tl: {
-      '2018_04': 'Enrolled at Keio Shonan Fujisawa Junior High School',
-      '2021_01': 'Started running several game strategy sites on <a href="https://gamerch.com/" target="_blank" rel="noopener noreferrer">Gamerch</a>',
-      '2021_04': 'Enrolled at Keio Shonan Fujisawa Senior High School',
-      '2022_02': 'Wrote 100+ articles as a contract writer for <a href="https://gamepedia.jp/" target="_blank" rel="noopener noreferrer">Gamepedia</a>',
-      '2023_08': 'Founded Technophere',
-      '2024_03': "Won the Principal's Award for a school film shot with drones",
-      '2024_04': 'Enrolled at Keio University, Faculty of Science and Technology',
-      '2024_06': 'Started an internship at Taiziii, a startup',
-      '2025_08': 'Released BrawlTech, a Brawl Stars strategy app',
-      '2025_09': 'Started building websites for businesses',
-      '2025_12': 'Released KPass, a study app for Keio students',
-      '2026_04': 'Started as a DX mentor at Life is Tech!',
-      '2026_07a': 'Started as an iPhone app development mentor for teens at Life is Tech! (100+ hours of training)',
-      '2026_07b': 'Appointed Google AI Student Ambassador',
-      '2026_10': 'Incorporated as Technophere Inc.',
-      '2026_10b': 'Reached the final stage of the <a href="https://odhackathon.metro.tokyo.lg.jp/" target="_blank" rel="noopener noreferrer">Tokyo Open Data Hackathon 2026</a> (developer)',
-      '2026_10c': 'Won the Audience Award (1st in participant votes) at <a href="https://jphacks.com/" target="_blank" rel="noopener noreferrer">JPHACKS 2026</a> (developer)',
-      nowYear: 'Now',
-      now: 'Third-year, Department of System Design Engineering, Keio University'
-    },
-    teach: {
-      title: 'Teaching',
-      youth: { dt: 'For teens', dd: 'iPhone app development mentor at Life is Tech, with 100+ hours of training. At hackathons I work alongside each team until their app takes shape' },
-      biz: { dt: 'For companies', dd: 'DX mentor at Life is Tech, helping working people bring AI and tools into their jobs' }
-    },
-    works: {
-      title: 'Work', lead: 'Apps I designed and built, and web projects I helped create.', stack: 'Built with',
-      brawltech: { what: 'A strategy companion for Brawl Stars', desc: 'From match data collected by Brawl Stars Lab, it shows which brawlers are winning on the maps live right now. Win rates per map, a ban/pick helper and match analysis, all in one app. Built in Flutter for iOS and Android.' },
-      kpass: { what: 'Classes and assignments in one place for Keio students', desc: "Timetables, assignments and campus maps in one app for Keio students, with a tool to find available classrooms. On iPhone, students can import timetables and assignments from K-LMS when needed. Released in December 2025." },
-      zeroshot: { what: 'A camera that shoots portrait and landscape at once', desc: 'One tap saves both a portrait and a landscape frame, and the phone picks the shot with the least blur and no closed eyes. Released in September 2026.', alt0: 'ZeroShot camera screen, capturing portrait and landscape at once', alt1: 'ZeroShot candidates screen, with the best shot picked automatically' },
-      more: 'More',
-      juggly: { desc: "An iPhone app that turns free time on your calendar into suggestions to share over email or chat. Available on the App Store." },
-      dewtime: { desc: "An iPhone timer for getting ready in the morning. Finish on time to grow your aquarium." },
-      quotamenu: { desc: "Check remaining AI service quotas and reset times from the Mac menu bar." },
-      campus: { name: "Keio Campus Guide", desc: "A website covering Keio admissions, the academic calendar, campus information and student clubs." },
-      mimishare: { desc: 'Rent a Disney headband for just the day of your visit. Booking to checkout built in Next.js and Stripe' },
-      alg: { desc: 'A WordPress plugin that builds store links in the block editor. In the official plugin directory' },
-      pfg: { desc: 'A plugin that deploys your own themes and plugins to production with one click in the admin' },
-      lemon: { desc: 'An AI platform for Lemon, the engineering club at Keio. I built the frontend and UI' }
-    },
-    media: {
-      title: 'Game Labs and numbers', lead: 'One WordPress site per game, with encyclopedias and rankings updated automatically from official APIs and game data. The core business of Technophere.',
-      totalNote: 'Total page views (August 1, 2023 to November 29, 2026)',
-      peakLabel: 'Best month, page views', peakNote: 'May 2024, all sites',
-      labsLabel: 'Active Game Labs', labsNote: 'One site per game',
-      clicksLabel: 'Search clicks, last 28 days', clicksNote: 'game.technophere.com, 5,795,573 impressions',
-      note: 'Google Analytics covers 14 sites for both total and peak monthly page views: 11 Game Labs, the Game Labs hub, the Technophere blog and App Gallery. Search clicks and impressions are from Google Search Console for November 1–28, 2026.',
-      hubLink: 'Open game.technophere.com',
-      labs: {
-        brawlstars: 'Brawler tier list and win rates by map and mode', tsumtsum: 'Gacha news and Tsum rankings', msfs: 'Aircraft encyclopedia, add-ons and airport data',
-        efootball: 'Player and manager database with a training simulator', clashroyale: 'Card encyclopedia and deck usage and win rates from the official API',
-        cs: 'City-building guides and mods', nte: 'Character and disc stats and gacha schedule, auto-updated from game data',
-        prospi: "Player data and event guides",
-        monst: "Monster encyclopedia and quest guides",
-        pazudora: "Monster encyclopedia, Awoken Skills and leader multiplier rankings",
-        gta6: "Vehicle guides and in-game activities",
-        blog: 'A blog on tech and everyday life', app: 'A gallery of Technophere apps and their docs'
+    "zeroshot": {
+      "screen0": "ZeroShot camera with a landscape preview inside the portrait view",
+      "screen1": "ZeroShot shot candidates, with the automatically selected frame",
+      "tagline": "Portrait and landscape in a single shot.",
+      "about": "When you are unsure which orientation you will need, ZeroShot keeps both compositions. The iPhone scores the shots on-device and lets you pick a different frame later.",
+      "role": "Product planning, interface design, camera implementation and image processing",
+      "link": "ZeroShot product page"
+    }
+  },
+  "products": {
+    "title": "More projects",
+    "gallery": "Visit App Gallery",
+    "apps": "Apps",
+    "items": {
+      "juggly": {
+        "desc": "Turn free calendar slots into suggestions you can share."
+      },
+      "dewtime": {
+        "desc": "A morning routine timer that grows your aquarium when you finish on time."
+      },
+      "familyboard": {
+        "desc": "Share dinner plans, arrival times and shopping with family. Preparing for release."
+      },
+      "quotamenu": {
+        "desc": "Check AI service quotas and reset times from the Mac menu bar."
+      },
+      "runroster": {
+        "desc": "Reserve simulators and emulators and see which devices are in use."
+      },
+      "vibeup": {
+        "desc": "Discover independently built apps and support their makers."
+      },
+      "mimishare": {
+        "desc": "Rent a theme park headband for the day. I built booking and checkout."
+      },
+      "campus": {
+        "name": "Keio Campus Guide",
+        "desc": "A guide to Keio’s academic calendar, campuses and student clubs."
+      },
+      "alg": {
+        "desc": "A WordPress plugin for creating app store links in the block editor."
+      },
+      "pfg": {
+        "desc": "A WordPress plugin for deploying themes and plugins from the admin dashboard."
+      },
+      "lemon": {
+        "desc": "An AI platform for Keio’s Lemon engineering club. I worked on the frontend and interface."
       }
     },
-    tools: {
-      title: 'Tools',
-      p1: 'AI is at the center of how I build. I switch between Claude Code, Codex and Cursor for each project, and read the code with my own eyes at the end. Apps in Swift and Flutter, the web in WordPress and Next.js. I check the numbers in Search Console and Analytics every day.',
-      app: 'Apps', infra: 'Infra', growth: 'Growth', other: 'Also', otherValue: 'Video editing, drone piloting'
+    "mac": "Mac tools",
+    "web": "Web and collaborations"
+  },
+  "media": {
+    "title": "Game Labs",
+    "lead": "I build and run game-specific sites with guides, databases and tools for comparing stats.",
+    "hub": "Visit the Game Labs hub",
+    "total": "Total page views",
+    "live": "Active Game Labs",
+    "peak": "Peak monthly page views",
+    "note": "GA4 page views cover 14 sites: 11 Game Labs, the Game Labs hub, the Technophere blog and App Gallery.",
+    "sites": "Guides by game",
+    "sort": "Oldest first",
+    "labs": {
+      "brawlstars": {
+        "name": "Brawl Stars Lab",
+        "topics": "Character comparison, tier lists and events"
+      },
+      "msfs": {
+        "name": "MSFS Lab",
+        "topics": "Aircraft, airports and add-ons"
+      },
+      "tsumtsum": {
+        "name": "Tsum Tsum Lab",
+        "topics": "New Tsums and coin farming"
+      },
+      "efootball": {
+        "name": "eFootball Lab",
+        "topics": "Player data, training and tactics"
+      },
+      "cities-skylines": {
+        "name": "Cities: Skylines Lab",
+        "topics": "City building, mods and terrain"
+      },
+      "clashroyale": {
+        "name": "Clash Royale Lab",
+        "topics": "Decks, cards and win rates"
+      },
+      "nte": {
+        "name": "Neverness to Everness Lab",
+        "topics": "Characters, Arcs and maps"
+      },
+      "prospi": {
+        "name": "Prospi A Lab",
+        "topics": "Player data, training and lineups"
+      },
+      "monst": {
+        "name": "Monster Strike Lab",
+        "topics": "Character stats and quest mechanics"
+      },
+      "pazudora": {
+        "name": "Puzzle & Dragons Lab",
+        "topics": "Monsters, Awoken Skills and dungeons"
+      },
+      "gta6": {
+        "name": "GTA6 Lab",
+        "topics": "Missions, collectibles and vehicles"
+      },
+      "pokechamp": {
+        "name": "Pokémon Champions Lab",
+        "topics": "Pokédex and battle data"
+      },
+      "sakatsuku": {
+        "name": "Sakatsuku Lab",
+        "topics": "Getting started, players and scouting"
+      },
+      "mkworld": {
+        "name": "Mario Kart World Lab",
+        "topics": "Characters, karts and courses"
+      },
+      "fh6": {
+        "name": "Forza Horizon 6 Lab",
+        "topics": "Cars, unlocks and rewards"
+      },
+      "endfield": {
+        "name": "Arknights: Endfield Lab",
+        "topics": "Early progression, materials and industry"
+      }
     },
-    contact: {
-      title: 'The next idea', lead: 'For project or work inquiries, use the contact form or find me on X.',
-      form: 'Contact form',
-      biz: 'I also build websites for businesses. <a href="https://technophere.com/web-production/" target="_blank" rel="noopener noreferrer">About the service</a>'
-    },
-    footer: { copy: '© 2026 Yuya Itonaga / Technophere Inc.' }
-  };
-
-  var ja = { text: {}, html: {}, aria: {}, alt: {}, meta: '' };
-  function get(obj, key) { return key.split('.').reduce(function (o, k) { return o && o[k] !== undefined ? o[k] : undefined; }, obj); }
-
-  function cacheJa() {
-    document.querySelectorAll('[data-i18n]').forEach(function (el) { if (!(el.dataset.i18n in ja.text)) ja.text[el.dataset.i18n] = el.textContent; });
-    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { if (!(el.dataset.i18nHtml in ja.html)) ja.html[el.dataset.i18nHtml] = el.innerHTML; });
-    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { if (!(el.dataset.i18nAria in ja.aria)) ja.aria[el.dataset.i18nAria] = el.getAttribute('aria-label') || ''; });
-    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { if (!(el.dataset.i18nAlt in ja.alt)) ja.alt[el.dataset.i18nAlt] = el.getAttribute('alt') || ''; });
-    var m = document.querySelector('meta[name="description"]'); if (m) ja.meta = m.getAttribute('content') || '';
+    "blog": "Technophere blog"
+  },
+  "story": {
+    "title": "About",
+    "photo": "Yuya Itonaga at the Keio Yagami Campus lounge",
+    "name": "Yuya Itonaga",
+    "bio": "I began writing game guides in 2021 and started Technophere in 2023, in my last year of high school. I incorporated in October 2026 and now build apps and run online media.",
+    "mentor": "At Life is Tech!, I mentor teens in iPhone development and help working adults bring digital tools into their work.",
+    "timeline": "Career timeline",
+    "tools": "Technologies I use"
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "For app and web projects or questions about a product, use the Technophere contact form.",
+    "form": "Open contact form"
+  },
+  "footer": {
+    "copy": "© 2026 Yuya Itonaga / Technophere Inc."
   }
-
-  function setLang(lang) {
-    var en = lang === 'en';
-    document.documentElement.lang = lang;
-    try { localStorage.setItem('lang', lang); } catch (e) {}
-    document.querySelectorAll('[data-i18n]').forEach(function (el) { var v = en ? get(EN, el.dataset.i18n) : ja.text[el.dataset.i18n]; if (v !== undefined) el.textContent = v; });
-    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { var v = en ? get(EN, el.dataset.i18nHtml) : ja.html[el.dataset.i18nHtml]; if (v !== undefined) el.innerHTML = v; });
-    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var v = en ? get(EN, el.dataset.i18nAria) : ja.aria[el.dataset.i18nAria]; if (v !== undefined) el.setAttribute('aria-label', v); });
-    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { var v = en ? get(EN, el.dataset.i18nAlt) : ja.alt[el.dataset.i18nAlt]; if (v !== undefined) el.setAttribute('alt', v); });
-    var m = document.querySelector('meta[name="description"]'); if (m) m.setAttribute('content', en ? EN.meta.description : ja.meta);
-    var btn = document.getElementById('langToggle');
-    if (btn) { btn.querySelector('span').textContent = en ? 'JA' : 'EN'; btn.setAttribute('aria-label', en ? '日本語に切り替える' : 'Switch to English'); }
-    document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
-  }
-
-  document.addEventListener('DOMContentLoaded', function () {
-    cacheJa();
-    if (document.documentElement.getAttribute('data-lang-pending') === 'en') { setLang('en'); document.documentElement.removeAttribute('data-lang-pending'); }
-    var btn = document.getElementById('langToggle');
-    if (btn) btn.addEventListener('click', function () { setLang(document.documentElement.lang === 'en' ? 'ja' : 'en'); });
-  });
-  window.setLang = setLang;
-})();
+};

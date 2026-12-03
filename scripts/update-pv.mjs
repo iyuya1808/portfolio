@@ -2,6 +2,7 @@ import { sign } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { updatePvMarkup } from './pv-markup.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -89,56 +90,10 @@ const total = Object.values(totals).reduce((sum, n) => sum + n, 0);
 if (total < previous.total || !totals[months.at(-1)]) throw new Error('GA4 data fell below the published total or the final month is empty.');
 
 const next = { ...previous, retrievedOn: today, endDate, propertyTotals, total, monthly: totals };
-const number = (n) => n.toLocaleString('en-US');
-const roundedJa = (n) => number(Math.floor(n / 100000) * 10);
-const roundedEn = (n) => number(Math.floor(n / 100000) / 10);
-function date(lang, iso, day = true) {
-  if (lang === 'ja') {
-    const [y, m, d] = iso.split('-').map(Number);
-    return `${y}年${m}月${day ? `${d}日` : ''}`;
-  }
-  return new Intl.DateTimeFormat(lang, {
-    timeZone: 'UTC', year: 'numeric', month: 'long', ...(day ? { day: 'numeric' } : {}),
-  }).format(new Date(iso));
-}
-const peak = (data) => Object.entries(data.monthly).reduce((best, row) => row[1] > best[1] ? row : best);
-const monthDate = (key) => `${key.slice(0, 4)}-${key.slice(4)}-01`;
-
-function replace(source, before, after, count = 1) {
-  if (source.split(before).length - 1 !== count) throw new Error(`Expected ${count} occurrences of ${before}.`);
-  return source.replaceAll(before, after);
-}
-
-let ja = read('index.html');
-let en = read('js/i18n.js');
-const [priorPeakMonth, priorPeak] = peak(previous);
-const [peakMonth, peakTotal] = peak(next);
-ja = replace(ja, `累計${roundedJa(previous.total)}万PVを突破`, `累計${roundedJa(total)}万PVを突破`, 3);
-ja = replace(ja, `>${number(previous.total)}<`, `>${number(total)}<`, 2);
-ja = replace(ja, `〜${date('ja', previous.endDate)}）`, `〜${date('ja', endDate)}）`);
-ja = replace(ja, `>${number(priorPeak)}</dd>`, `>${number(peakTotal)}</dd>`);
-ja = replace(ja, `${date('ja', monthDate(priorPeakMonth), false)}・運営サイト合計`, `${date('ja', monthDate(peakMonth), false)}・運営サイト合計`);
-en = replace(en, `passed ${roundedEn(previous.total)} million page views`, `passed ${roundedEn(total)} million page views`, 2);
-en = replace(en, ` to ${date('en-US', previous.endDate)})`, ` to ${date('en-US', endDate)})`);
-en = replace(en, `${date('en-US', monthDate(priorPeakMonth), false)}, all sites`, `${date('en-US', monthDate(peakMonth), false)}, all sites`);
-
-let cumulative = 0;
-const x = (index) => index / (months.length - 1);
-const points = months.map((key, index) => {
-  cumulative += totals[key];
-  return `L${Math.round(x(index) * 1000)} ${Math.round(320 - cumulative / total * 312)}`;
-});
-const ticks = months.map((key, index) => key.endsWith('01')
-  ? `<span style="--x:${(x(index) * 100).toFixed(1)}%">${key.slice(0, 4)}</span>` : '').join('');
-const chart = ja.match(/<path class="chart__area" d="[^"]+"\/>/)?.[0];
-const years = ja.match(/<div class="chart__years"[^>]*>[^\n]+<\/div>/)?.[0];
-if (!chart || !years) throw new Error('The chart or year labels were not found.');
-ja = replace(ja, chart, `<path class="chart__area" d="M0 320 ${points.join(' ')} L1000 320 L0 320 Z"/>`);
-ja = replace(ja, years, `<div class="chart__years" aria-hidden="true">${ticks}</div>`);
+const html = updatePvMarkup(read('index.html'), next);
 
 if (!dryRun) {
-  writeFileSync(new URL('index.html', root), ja);
-  writeFileSync(new URL('js/i18n.js', root), en);
+  writeFileSync(new URL('index.html', root), html);
   writeFileSync(new URL(snapshotPath, root), JSON.stringify(next, null, 2) + '\n');
 }
-console.log(`${dryRun ? 'Dry run. ' : ''}${number(total)} PV through ${endDate}, across ${ids.length} GA4 properties.`);
+console.log(`${dryRun ? 'Dry run. ' : ''}${total.toLocaleString('en-US')} PV through ${endDate}, across ${ids.length} GA4 properties.`);

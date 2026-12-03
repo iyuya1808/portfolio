@@ -8,13 +8,13 @@ trap 'rm -rf -- "$checkout"' EXIT
 git clone --quiet --branch main --single-branch -- "$remote" "$checkout"
 cd "$checkout"
 node scripts/update-pv.mjs
-if git diff --quiet -- .github/pv-current.json index.html js/i18n.js; then
+if git diff --quiet -- .github/pv-current.json index.html; then
   exit 0
 fi
 
 npm ci --no-audit --no-fund
 npm run build
 git diff --check
-git add -- .github/pv-current.json index.html js/i18n.js
+git add -- .github/pv-current.json index.html
 git commit -m 'ポートフォリオの月次PVを更新'
 git push origin HEAD:main
