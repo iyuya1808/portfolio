@@ -18,14 +18,20 @@
     grid-template-columns: 1.05fr .95fr;
     align-items: center;
     padding: 64px 74px;
-    background: linear-gradient(90deg, rgb(12 47 80 / .88), rgb(12 47 80 / .64) 35%, transparent 74%),
-      url("../assets/images/flight/sky.webp") 56% 65% / cover;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(151deg, #153b66 7%, #135186 50%, #67b7e7 100%);
   }
   p, h1 { margin: 0; }
   h1 { font-size: 62px; line-height: 1.1; font-weight: 600; }
   .roman { margin-top: 14px; font-size: 24px; font-weight: 600; }
   .role { margin-top: 36px; font-size: 19px; }
-  img { width: 42px; justify-self: center; align-self: start; margin-top: 128px; transform: rotate(-12deg); filter: drop-shadow(0 10px 12px rgb(13 47 79 / .24)); }
+  .cloud { position: absolute; z-index: -1; pointer-events: none; }
+  .cloud--far { width: 570px; right: -65px; top: 45px; opacity: .47; }
+  .cloud--near { width: 1000px; right: -150px; bottom: -162px; }
+  .plane { width: 34px; position: absolute; left: 71%; top: 43%; transform: rotate(18deg); }
+
 </style>
 <main>
   <div>
@@ -33,6 +39,8 @@
     <p class="roman" lang="en">Yuya Itonaga</p>
     <p class="role">株式会社Technophere 代表</p>
   </div>
-  <img src="../assets/images/flight/paper-plane.svg" alt="">
+  <img class="cloud cloud--far" src="../assets/images/flight/cloud-wisp.webp" alt="">
+  <img class="cloud cloud--near" src="../assets/images/flight/cloud-bank.webp" alt="">
+  <img class="plane" src="../assets/images/flight/paper-plane.svg" alt="">
 </main>
 </html>

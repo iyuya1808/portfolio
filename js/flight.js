@@ -6,7 +6,7 @@
   const trail = airspace.querySelector('.flight-trail path');
   const toggle = cover.querySelector('.cloud-toggle');
   const contact = document.querySelector('#contact');
-  const contactTitle = contact.querySelector('h2');
+  const contactForm = contact.querySelector('.contact__form');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   if (!window.ResizeObserver || !window.IntersectionObserver || !reducedMotion.addEventListener) return;
 
@@ -28,7 +28,7 @@
       x: perch.offsetLeft + bounds.width / 2,
       y: perch.offsetTop + bounds.height / 2,
       radius: Math.min(77, width * .088, height * .074),
-      drift: width * .068,
+      drift: width * .038,
       exit: width + bounds.width,
       duration: Math.min(cover.offsetHeight * .62, 490),
     };
@@ -100,12 +100,12 @@
     updateClouds();
   });
   const approach = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio >= .8) {
+    if (entry.intersectionRatio >= .72) {
       contact.classList.add('has-arrival');
     } else if (entry.rootBounds && entry.boundingClientRect.top >= entry.rootBounds.bottom) {
       contact.classList.remove('has-arrival');
     }
-  }, { rootMargin: '0px 0px -14% 0px', threshold: .8 });
+  }, { rootMargin: '0px 0px -9% 0px', threshold: .72 });
 
   function updateMotion() {
     toggle.hidden = reducedMotion.matches;
@@ -131,7 +131,7 @@
     layout.observe(cover);
     layout.observe(perch);
     skyView.observe(cover);
-    approach.observe(contactTitle);
+    approach.observe(contactForm);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', invalidate);
     window.addEventListener('pageshow', invalidate);

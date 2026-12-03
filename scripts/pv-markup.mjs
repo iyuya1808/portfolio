@@ -9,6 +9,8 @@ function replaceField(html, field, value) {
 
 export function updatePvMarkup(html, { startDate, endDate, total, monthly }) {
   const number = (n) => n.toLocaleString('en-US');
+  const million = 1_000_000;
+  const displayTotal = total < million ? number(total) : `${number(Math.floor(total / million) * million)}+`;
   const months = Object.entries(monthly).sort(([a], [b]) => a.localeCompare(b));
   const [peakMonth, peak] = months.reduce((best, row) => row[1] > best[1] ? row : best);
   const yearMonth = (key) => `${key.slice(0, 4)}-${key.slice(4)}`;
@@ -26,7 +28,7 @@ export function updatePvMarkup(html, { startDate, endDate, total, monthly }) {
     : '').join('');
 
   for (const [field, value] of Object.entries({
-    total: number(total), start: startDate, end: endDate,
+    total: displayTotal, start: startDate, end: endDate,
     peak: number(peak), 'peak-month': yearMonth(peakMonth), years,
   })) {
     html = replaceField(html, field, value);

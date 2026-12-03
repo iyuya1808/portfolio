@@ -21,7 +21,7 @@ test('a later month replaces the date, totals, peak and chart without duplicatin
   const updated = updatePvMarkup(markup, next);
   const dom = new JSDOM(updated);
   const value = (field) => dom.window.document.querySelector(`[data-pv="${field}"]`).textContent;
-  assert.equal(value('total'), '21,554,079');
+  assert.equal(value('total'), '21,000,000+');
   assert.equal(value('start'), '2023-08-01');
   assert.equal(value('end'), '2026-12-31');
   assert.equal(value('peak'), '1,500,001');

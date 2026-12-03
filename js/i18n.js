@@ -182,7 +182,9 @@ export default {
       }
     },
     "blog": "Technophere blog",
-    "campus": "Keio Campus Guide"
+    "blogDescription": "News and practical guides on technology, apps and digital services.",
+    "campus": "Keio Campus Guide",
+    "campusDescription": "Campus facilities, directions and information for student life."
   },
   "ai": {
     "title": "Technophere’s AI team",
