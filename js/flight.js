@@ -4,8 +4,8 @@
   const cover = document.querySelector('#cover');
   const main = document.querySelector('#main');
   const footer = document.querySelector('.site-footer');
-  const headings = ['works', 'media', 'story', 'contact']
-    .map((id) => document.querySelector(`#${id} h2`));
+  const workIndex = document.querySelector('.work-index');
+  const contact = document.querySelector('#contact-title');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   if (!window.ResizeObserver || !reducedMotion.addEventListener) return;
 
@@ -16,70 +16,71 @@
   let frame = 0;
   let geometry;
 
+  function curve(start, controlA, controlB, end, t) {
+    const rest = 1 - t;
+    return rest ** 3 * start + 3 * rest ** 2 * t * controlA
+      + 3 * rest * t ** 2 * controlB + t ** 3 * end;
+  }
+
   function measure() {
-    const y = window.scrollY;
+    const scroll = window.scrollY;
     const bounds = perch.getBoundingClientRect();
     const height = window.innerHeight;
     const width = document.documentElement.clientWidth;
-    const small = width < 741;
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - height);
+    const gutter = width - workIndex.getBoundingClientRect().right;
+    const contactBounds = contact.getBoundingClientRect();
+    const contactTop = contactBounds.top + scroll;
+    const pageEnd = document.documentElement.scrollHeight - height;
+    const takeoffEnd = cover.offsetHeight * .84;
     geometry = {
-      height, width, small,
-      takeoffEnd: Math.min(cover.offsetHeight * .75, bounds.y + y + bounds.height * .42),
-      perch: { x: bounds.x + bounds.width / 2, y: bounds.y + y + bounds.height / 2, width: bounds.width },
-      passages: headings.map((heading, index) => {
-        const rect = heading.getBoundingClientRect();
-        const point = rect.top + y;
-        const contact = index === headings.length - 1;
-        const end = contact ? Math.min(maxScroll, point - height * .36) : point - height * .26;
-        return {
-          point, end, contact,
-          start: Math.min(point - height * .89, end - Math.min(160, height * .38)),
-          right: rect.right,
-        };
-      }),
+      height, width, gutter, takeoffEnd, pageEnd, contactTop,
+      edge: width - gutter * .48,
+      cruiseSize: Math.min(51, gutter * .64),
+      landingX: contactBounds.right - Math.min(46, gutter),
+      landingStart: Math.max(takeoffEnd, pageEnd - Math.min(height * .7, 530)),
+      perch: { x: bounds.x + bounds.width / 2, y: bounds.y + scroll + bounds.height / 2, width: bounds.width },
     };
   }
 
-  function pose(x, y, width, angle, opacity) {
+  function pose(x, y, width, angle) {
     plane.style.transform = `translate3d(${x - 120}px, ${y - 75}px, 0) rotate(${angle}deg) scale(${width / 240})`;
-    plane.style.opacity = opacity;
   }
 
   function render() {
     frame = 0;
     if (!geometry) measure();
-    const { height, width, small, takeoffEnd, perch: rest, passages } = geometry;
+    const {
+      height, width, gutter, takeoffEnd, edge, cruiseSize, landingStart,
+      pageEnd, contactTop, landingX, perch: rest,
+    } = geometry;
     const scroll = window.scrollY;
 
     if (scroll < takeoffEnd) {
-      const progress = clamp(scroll / takeoffEnd);
-      const lift = progress ** 1.45;
+      const t = clamp(scroll / takeoffEnd);
+      const bank = Math.min(width * .23, 310);
       pose(
-        mix(rest.x, width + rest.width * .18, lift),
-        rest.y - scroll * .52 - height * .36 * lift,
-        rest.width * mix(1, .48, lift),
-        mix(-12, -33, Math.sin(progress * Math.PI / 2)),
-        1 - ease(clamp((progress - .65) / .35)),
+        curve(rest.x, rest.x - bank, edge, edge, t),
+        curve(rest.y, height * .02, height * .24, height * .41, t),
+        mix(rest.width, cruiseSize, ease(t)),
+        curve(-12, -106, -34, 46, t),
       );
       return;
     }
 
-    const passage = passages.find(({ start, end, contact }) => scroll >= start && (contact || scroll <= end));
-    if (!passage) {
-      plane.style.opacity = 0;
-      return;
-    }
+    // A wide rise and dip fit inside the viewport, while the wing stays in the gutter.
+    const phase = (scroll - takeoffEnd) * 2 * Math.PI / (height * 2.65);
+    const x = edge - gutter * .15 * Math.sin(phase / 2) ** 2;
+    const y = height * (.41 + .19 * Math.sin(phase));
+    const angle = 20 + 26 * Math.cos(phase);
+    const approach = ease(clamp((scroll - landingStart) / Math.max(1, pageEnd - landingStart)));
+    const landingY = Math.max(24, contactTop - scroll - 30);
 
-    const { start, end, point, right, contact } = passage;
-    const progress = clamp((scroll - start) / Math.max(1, end - start));
-    const glide = contact ? 1 - (1 - progress) ** 2.5 : ease(progress);
-    const size = small ? 50 : 84;
-    const destination = Math.min(right - size * .63, width - size * .7);
-    const x = mix(destination - (small ? 76 : 172), destination, glide);
-    const y = point - scroll - (small ? 24 : 33) - Math.sin(glide * Math.PI) * (small ? 12 : 24);
-    const opacity = ease(clamp(progress / .22)) * (contact ? 1 : 1 - ease(clamp((progress - .72) / .28)));
-    pose(x, y, size, contact ? mix(-14, 5, glide) : mix(-17, -7, glide), opacity);
+    pose(
+      mix(x, landingX, approach ** 3),
+      mix(y, landingY, approach),
+      mix(cruiseSize, Math.min(58, cruiseSize * 1.25), approach),
+      mix(angle, 9, approach),
+    );
   }
 
   function schedule() {
@@ -109,7 +110,7 @@
     plane.classList.add('is-flying');
     geometry = null;
     render();
-    for (const element of [cover, perch, main, footer, ...headings]) layout.observe(element);
+    for (const element of [cover, perch, main, footer, contact, workIndex]) layout.observe(element);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', invalidate);
     window.addEventListener('pageshow', invalidate);
