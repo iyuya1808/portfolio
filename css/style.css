@@ -482,23 +482,25 @@ a { color: inherit; }
 @media (prefers-reduced-motion: no-preference) {
   .has-arrival .arrival-plane {
     visibility: visible;
-    animation: paper-landing 1260ms cubic-bezier(.19, .65, .28, 1) both;
+    animation: paper-landing 1500ms cubic-bezier(.19, .65, .28, 1) both;
   }
-  .has-arrival .contact__form::before {
-    animation: landing-light 720ms ease-out 1090ms both;
+  .has-arrival .landing-ripple::before {
+    animation: landing-ripple 1080ms cubic-bezier(.28, .1, .35, 1) 1090ms both;
   }
 }
 @keyframes paper-landing {
   0% { transform: translate(clamp(140px, 29vw, 380px), -60px) rotate(-39deg) scaleX(-1); opacity: 0; }
-  14% { opacity: 1; }
-  67% { transform: translate(25px, -5px) rotate(-26deg) scaleX(-1); opacity: 1; }
-  87%, 100% { transform: translate(0, 0) rotate(-24deg) scaleX(-1); opacity: 1; }
-  94% { transform: translate(0, -3px) rotate(-21deg) scaleX(-1); opacity: 1; }
+  12% { opacity: 1; }
+  56% { transform: translate(25px, -5px) rotate(-26deg) scaleX(-1); opacity: 1; }
+  73%, 83% { transform: translate(0, 0) rotate(-24deg) scaleX(-1); opacity: 1; }
+  79% { transform: translate(0, -3px) rotate(-21deg) scaleX(-1); opacity: 1; }
+  100% { transform: translate(0, 0) rotate(-24deg) scaleX(-1); opacity: 0; }
 }
-@keyframes landing-light {
-  0% { opacity: 0; box-shadow: 0 0 0 0 #a7d5ff; }
-  18% { opacity: 1; box-shadow: 0 0 0 2px #a7d5ff, 0 0 12px 2px rgb(167 213 255 / .32); }
-  100% { opacity: 0; box-shadow: 0 0 0 7px transparent, 0 0 17px 5px transparent; }
+@keyframes landing-ripple {
+  0% { transform: translate(-50%, -50%) scale(.008); opacity: 0; }
+  8% { transform: translate(-50%, -50%) scale(.075); opacity: 1; }
+  59% { transform: translate(-50%, -50%) scale(1.04); opacity: .89; }
+  100% { transform: translate(-50%, -50%) scale(1.17); opacity: 0; }
 }
 .contact h2 { margin-bottom: 12px; }
 .contact p { max-width: 48em; color: var(--night-muted); }
@@ -520,15 +522,24 @@ a { color: inherit; }
   text-decoration: none;
   font-weight: 700;
 }
-.contact__form::before {
-  content: "";
+.landing-ripple {
   position: absolute;
   z-index: -1;
   inset: 0;
+  overflow: clip;
   border-radius: inherit;
-  background: radial-gradient(ellipse at calc(100% - var(--arrival-inset)) 0%, #a8d3fb, #d4e8fb 46%, #e8f2fc 100%);
-  opacity: 0;
   pointer-events: none;
+}
+.landing-ripple::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(100% - var(--arrival-inset) - var(--plane-size) * .96);
+  width: 200%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle closest-side, #c4e1fa 0%, #d9edff 60%, #a4cdf3 78%, #b7dafa 85%, transparent 100%);
+  transform: translate(-50%, -50%) scale(.008);
+  opacity: 0;
 }
 .contact__form::after {
   content: "";
