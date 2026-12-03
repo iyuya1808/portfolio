@@ -35,7 +35,10 @@ export default {
   },
   "cover": {
     "role": "Founder of Technophere Inc.",
-    "sub": "System design engineering student at Keio University"
+    "sub": "System design engineering student at Keio University",
+    "index": "Projects and operations",
+    "kpass": "Timetable and assignment management for Keio students",
+    "web": "Game Labs, the Technophere blog and AI-assisted editing"
   },
   "disclosure": {
     "list": "View list",

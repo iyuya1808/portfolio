@@ -15,7 +15,7 @@
   <meta property="og:title" content="糸長優矢（Yuya Itonaga）| Portfolio">
   <meta property="og:description" content="糸長優矢（Yuya Itonaga）のポートフォリオ。株式会社Technophere代表。KPassの開発、Webサイトの運営、AIを使った編集業務を紹介します。">
   <meta property="og:url" content="https://technophere.com/portfolio/">
-  <meta property="og:image" content="https://technophere.com/portfolio/assets/images/og-portfolio.png?v=20261203d">
+  <meta property="og:image" content="https://technophere.com/portfolio/assets/images/og-portfolio.png?v=20261203e">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Technophere">
@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Murecho:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261203d">
+  <link rel="stylesheet" href="css/style.css?v=20261203e">
 
 </head>
 <body>
@@ -74,11 +74,33 @@
 
   <main id="main" tabindex="-1">
     <section class="cover wrap" id="cover" aria-labelledby="cover-title">
-      <h1 id="cover-title">Yuya Itonaga</h1>
-      <div class="cover__bio">
-        <p class="cover__role" data-i18n="cover.role">糸長優矢 / 株式会社Technophere 代表</p>
-        <p class="cover__sub" data-i18n="cover.sub">慶應義塾大学 理工学部 システムデザイン工学科</p>
+      <div class="cover__identity">
+        <div>
+          <h1 id="cover-title" lang="ja">糸長優矢</h1>
+          <p class="cover__roman" lang="en">Yuya Itonaga</p>
+        </div>
+        <div class="cover__bio">
+          <p class="cover__role" data-i18n="cover.role">株式会社Technophere 代表</p>
+          <p class="cover__sub" data-i18n="cover.sub">慶應義塾大学 理工学部 システムデザイン工学科</p>
+        </div>
       </div>
+      <nav class="work-index" aria-labelledby="work-index-title">
+        <h2 id="work-index-title" data-i18n="cover.index">制作・運営</h2>
+        <ul>
+          <li>
+            <a href="#works">
+              <span class="work-index__label">KPass</span>
+              <span class="work-index__description" data-i18n="cover.kpass">慶應生向けの時間割・課題管理アプリ</span>
+            </a>
+          </li>
+          <li>
+            <a href="#media">
+              <span class="work-index__label" data-i18n="media.title">Webサイト運営</span>
+              <span class="work-index__description" data-i18n="cover.web">攻略Lab・テクログの運営とAI社員の活用</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
     </section>
 
     <section class="wrap chapter chapter--works" id="works">
@@ -112,12 +134,14 @@
 
       <details class="disclosure work-details" id="products">
         <summary>
-          <span class="disclosure__title" data-i18n="products.title">その他のアプリ・Macツール</span>
-          <span class="disclosure__action" aria-hidden="true">
-            <span class="disclosure__closed" data-i18n="disclosure.list">一覧を見る</span>
-            <span class="disclosure__opened" data-i18n="disclosure.close">閉じる</span>
-            <span class="disclosure__icon"></span>
+          <span class="disclosure__copy">
+            <span class="disclosure__title" data-i18n="products.title">その他のアプリ・Macツール</span>
+            <span class="disclosure__action" aria-hidden="true">
+              <span class="disclosure__closed" data-i18n="disclosure.list">一覧を見る</span>
+              <span class="disclosure__opened" data-i18n="disclosure.close">閉じる</span>
+            </span>
           </span>
+          <span class="disclosure__icon" aria-hidden="true"></span>
         </summary>
         <div class="product-groups">
           <div class="product-group">
@@ -358,12 +382,14 @@
         </div>
         <details class="disclosure work-details">
           <summary>
-            <span class="disclosure__title" data-i18n="products.web">その他のWeb制作・ツール</span>
-            <span class="disclosure__action" aria-hidden="true">
-              <span class="disclosure__closed" data-i18n="disclosure.list">一覧を見る</span>
-              <span class="disclosure__opened" data-i18n="disclosure.close">閉じる</span>
-              <span class="disclosure__icon"></span>
+            <span class="disclosure__copy">
+              <span class="disclosure__title" data-i18n="products.web">その他のWeb制作・ツール</span>
+              <span class="disclosure__action" aria-hidden="true">
+                <span class="disclosure__closed" data-i18n="disclosure.list">一覧を見る</span>
+                <span class="disclosure__opened" data-i18n="disclosure.close">閉じる</span>
+              </span>
             </span>
+            <span class="disclosure__icon" aria-hidden="true"></span>
           </summary>
           <ul class="product-list product-list--web">
             <li class="product product--visual">
@@ -421,12 +447,14 @@
           </dl>
           <details class="disclosure timeline-details">
             <summary>
-              <span class="disclosure__title" data-i18n="story.timeline">これまでの経歴</span>
-              <span class="disclosure__action" aria-hidden="true">
-                <span class="disclosure__closed" data-i18n="disclosure.timeline">年表を見る</span>
-                <span class="disclosure__opened" data-i18n="disclosure.close">閉じる</span>
-                <span class="disclosure__icon"></span>
+              <span class="disclosure__copy">
+                <span class="disclosure__title" data-i18n="story.timeline">これまでの経歴</span>
+                <span class="disclosure__action" aria-hidden="true">
+                  <span class="disclosure__closed" data-i18n="disclosure.timeline">年表を見る</span>
+                  <span class="disclosure__opened" data-i18n="disclosure.close">閉じる</span>
+                </span>
               </span>
+              <span class="disclosure__icon" aria-hidden="true"></span>
             </summary>
             <ol class="timeline">
               <li><time datetime="2018-04">2018.04</time><p data-i18n="tl.2018_04">慶應義塾湘南藤沢中等部 入学</p></li>
@@ -453,26 +481,24 @@
       </div>
     </section>
 
-    <section class="contact" id="contact">
-      <div class="wrap chapter contact__inner">
-        <div>
-          <h2 data-i18n="contact.title">お問い合わせ</h2>
-          <p data-i18n="contact.lead">アプリやWebサイトの制作、掲載したプロダクトに関するご相談を受け付けています。</p>
-        </div>
-        <div>
-          <a href="https://technophere.com/contact/" class="button" data-i18n="contact.form">お問い合わせフォーム</a>
-          <ul class="contact__links">
-            <li><a class="text-link" href="https://github.com/iyuya1808">GitHub</a></li>
-            <li><a class="text-link" href="https://technophere.com/">Technophere</a></li>
-            <li><a class="text-link" href="https://x.com/technophere">X</a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <footer class="wrap site-footer">
-    <p data-i18n="footer.copy">© 2026 糸長優矢／株式会社Technophere</p>
+  <footer class="site-footer">
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap chapter contact__inner">
+        <h2 id="contact-title" data-i18n="contact.title">お問い合わせ</h2>
+        <p data-i18n="contact.lead">アプリやWebサイトの制作、掲載したプロダクトに関するご相談を受け付けています。</p>
+        <a href="https://technophere.com/contact/" class="contact__form" data-i18n="contact.form">お問い合わせフォーム</a>
+      </div>
+    </section>
+    <div class="wrap site-footer__bottom">
+      <p data-i18n="footer.copy">© 2026 糸長優矢／株式会社Technophere</p>
+      <ul class="contact__links">
+        <li><a class="text-link" href="https://github.com/iyuya1808">GitHub</a></li>
+        <li><a class="text-link" href="https://technophere.com/">Technophere</a></li>
+        <li><a class="text-link" href="https://x.com/technophere">X</a></li>
+      </ul>
+    </div>
   </footer>
 </body>
 </html>
