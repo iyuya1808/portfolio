@@ -11,6 +11,12 @@
 - 表紙の写真は矢上キャンパスの IMG_4809。幅に合わせて `assets/images/photo/lab-{800,1600}.webp` を使い分ける。共有画像は `.github/og-source.html` を1200×630で撮影して `assets/images/og-portfolio.png` に保存する。CSS・共有画像更新時は対応するURLの `?v=` も更新する。
 - canonical、hreflang、`sitemap.xml` は日英の既存URLを使う。JSON-LDは ProfilePage → Person。会社のXアカウントは Organization の sameAs に置く。
 
+## 配色と動き
+
+地色は `#f1f0ed`、白い面は `#fcfbf8`、本文は `#172437`。写真の章とお問い合わせに `#1b314e`、グラフの地に `#14263d` を使う。琥珀色 `#e7af65` はPV、スクロール位置、主要操作の強調に限り、白い面では濃色 `#794813` を使う。
+
+表紙の写真は初回表示で短く切り替わる。KPassの2画面とPVグラフはCSSのスクロールタイムラインを使う。対応外のブラウザや動きを減らす設定では最終状態のまま表示する。
+
 ## PV
 
 `.github/pv-current.json` は2023-08-01からの GA4 `screenPageViews` のスナップショット。攻略Lab 11サイト、公式ハブ、テクログ、App Galleryの計14プロパティを集計する。公開中の攻略Labの件数は掲載一覧の件数。
