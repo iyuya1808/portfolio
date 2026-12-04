@@ -36,6 +36,11 @@ export default {
   },
   "cover": {
     "role": "Founder of Technophere Inc.",
+    "ai": "I run several AI agents at once to build in parallel, and keep the quality high through prompt engineering and my own review.",
+    "countTotal": "Services built",
+    "countApps": "Apps",
+    "countSites": "Websites",
+    "countTools": "Tools",
     "sub": "System design engineering student at Keio University",
     "index": "Projects and operations",
     "location": "Keio University, Yagami Campus",

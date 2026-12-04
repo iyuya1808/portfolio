@@ -8,6 +8,20 @@ const base = 'https://technophere.com/portfolio/';
 const dom = new JSDOM(readFileSync(new URL('index.html', root), 'utf8'));
 const doc = dom.window.document;
 
+// The cover counts must match the lists further down the page.
+{
+  const n = (selector) => doc.querySelectorAll(selector).length;
+  const groups = doc.querySelectorAll('#products .product-group');
+  const apps = n('article.work') + groups[0].querySelectorAll('.product').length;
+  const tools = groups[1].querySelectorAll('.product').length + n('#media .disclosure .product');
+  const sites = n('.lab') + n('.media-card');
+  const expected = { apps, tools, sites, total: apps + tools + sites };
+  for (const [key, value] of Object.entries(expected)) {
+    const shown = doc.querySelector(`[data-count="${key}"]`)?.textContent.trim();
+    if (shown !== String(value)) throw new Error(`Cover count "${key}" shows ${shown} but the page lists ${value}`);
+  }
+}
+
 const variants = [
   ['data-i18n', (node, value) => { node.textContent = value; }],
   ['data-i18n-html', (node, value) => { node.innerHTML = value; }],

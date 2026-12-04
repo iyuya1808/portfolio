@@ -29,3 +29,7 @@
 更新時は Mac 上で `scripts/publish-pv.sh` を手動実行する。日本時間の毎月5日以降に前月末までの全期間を取得し、`index.html` の `data-pv` フィールドとスナップショットを更新する。英語版も同じ値をビルド時に引き継ぐ。GA4の取得に成功しビルドが通ったときに一時チェックアウトから main に push する。同じ集計期間を再実行すると終了する。
 
 読み取り専用鍵は既定で `~/.config/gcloud/service-accounts/technophere-analytics-ga4.json`。別の鍵を使う場合は `GOOGLE_APPLICATION_CREDENTIALS` を設定する。取得の確認だけを行う場合は `node scripts/update-pv.mjs --dry-run`。表示更新の回帰テストは `node --test scripts/pv-markup.test.mjs`。
+
+## 表紙のサービス数
+
+表紙の「作ったサービス」は、ページ内の一覧から数えた数を書いている（2026-12-04 時点で 31＝アプリ 6・Webサイト 18・ツール 7）。数え方は `scripts/build-en.mjs` の冒頭と同じで、アプリは KPass＋「その他のアプリ」、ツールは「Macのツール」＋「その他のWeb制作・ツール」、Webサイトは攻略Labの一覧＋テクログ・キャンパスガイドのカード。一覧に足したり消したりしたら表紙の `data-count` の数も直す（ずれていると英語版の生成が止まり、公開されない）。
