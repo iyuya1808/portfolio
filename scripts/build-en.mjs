@@ -73,7 +73,7 @@ const html = dom.serialize();
 const left = html
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')
   .replace('aria-label="日本語版"', '')
-  .replace('<h1 id="cover-title" lang="ja">糸長優矢</h1>', '')
+  .replace(/<h1 id="cover-title"[^>]*>糸長優矢<\/h1>/, '')
   .match(/[ぁ-んァ-ヶ一-龯]+/g);
 if (left) throw new Error(`Untranslated Japanese in the English page: ${[...new Set(left)].join(' / ')}`);
 

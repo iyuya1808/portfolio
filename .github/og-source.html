@@ -2,39 +2,24 @@
 <html lang="ja">
 <meta charset="utf-8">
 <title>Yuya Itonaga | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&amp;family=Shippori+Mincho+B1:wght@600;800&amp;display=block" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
-  body {
-    width: 1200px;
-    height: 630px;
-    margin: 0;
-    color: #f4faff;
-    background: #135186;
-    font-family: "Hiragino Sans", system-ui, sans-serif;
-  }
-  main {
-    height: 100%;
-    display: grid;
-    grid-template-columns: 1.05fr .95fr;
-    align-items: end;
-    padding: 64px 74px 88px;
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: linear-gradient(83deg, rgb(9 31 49 / .84), rgb(11 35 54 / .63) 36%, rgb(13 47 74 / .17) 65%, transparent 88%),
-      url("../assets/images/cover/pacific-coast.webp") 62% 54% / cover;
-  }
+  body { width: 1200px; height: 630px; margin: 0; overflow: hidden; color: #1d1c1a; background: #eae5d9; }
+  main { position: relative; height: 100%; padding: 58px 72px; }
   p, h1 { margin: 0; }
-  h1 { font-size: 62px; line-height: 1.1; font-weight: 600; }
-  .roman { margin-top: 14px; font-size: 24px; font-weight: 600; }
-  .role { margin-top: 36px; font-size: 19px; }
-
+  .roman { font-family: "Bodoni Moda", serif; font-size: 178px; line-height: .84; letter-spacing: -.035em; }
+  .roman span { display: block; }
+  .roman span + span { padding-left: 1.05em; font-style: italic; }
+  h1 { position: absolute; top: 60px; right: 72px; writing-mode: vertical-rl; font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 58px; letter-spacing: .28em; }
+  .role { position: absolute; left: 72px; bottom: 60px; font-family: "Shippori Mincho B1", serif; font-weight: 600; font-size: 26px; }
+  .phone { position: absolute; right: 190px; top: 150px; width: 200px; aspect-ratio: 1206 / 2622; padding: 6px; border-radius: 28px; background: #1d1c1a; box-shadow: 0 18px 36px -14px rgb(29 28 26 / .3), 0 44px 70px -36px rgb(29 28 26 / .3); }
+  .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 22px; display: block; }
 </style>
 <main>
-  <div>
-    <h1>糸長優矢</h1>
-    <p class="roman" lang="en">Yuya Itonaga</p>
-    <p class="role">株式会社Technophere 代表</p>
-  </div>
+  <p class="roman" lang="en"><span>Yuya</span><span>Itonaga</span></p>
+  <h1>糸長優矢</h1>
+  <div class="phone"><img src="../assets/images/works/home-2026-12.webp" alt=""></div>
+  <p class="role">株式会社Technophere 代表</p>
 </main>
 </html>
