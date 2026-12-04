@@ -214,7 +214,8 @@ export default {
     "metric": {
       "label": "Tracked tokens over 30 days",
       "value": "≈33 billion",
-      "note": "December 2026 snapshot. Local tracking covers supported services and includes cache usage."
+      "scale": "About 330,000 paperbacks’ worth, or roughly 10,000 a day.",
+      "note": "December 2026 snapshot. Local tracking covers supported services and includes cache usage. Paperbacks are counted at 100,000 tokens each."
     },
     "tools": "AI tools we use"
   },
@@ -233,9 +234,9 @@ export default {
     "filter": "Filter by type"
   },
   "contact": {
-    "title": "Contact",
-    "lead": "I accept inquiries about app and website development and the products listed here.",
-    "form": "Open contact form"
+    "title": "Taking on app and website projects",
+    "lead": "Questions about the products listed here go through the same form.",
+    "form": "Get in touch"
   },
   "footer": {
     "copy": "© 2026 Yuya Itonaga / Technophere Inc."
