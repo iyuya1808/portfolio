@@ -16,7 +16,7 @@
   <meta property="og:title" content="糸長優矢（Yuya Itonaga）| 株式会社Technophere 代表・KPass開発">
   <meta property="og:description" content="糸長優矢（Yuya Itonaga）のポートフォリオ。株式会社Technophere代表、慶應義塾大学 理工学部の学生。慶應生向けアプリKPassの開発、ゲーム攻略LabなどのWebサイトの運営、AIを使った開発を紹介します。">
   <meta property="og:url" content="https://technophere.com/portfolio/">
-  <meta property="og:image" content="https://technophere.com/portfolio/assets/images/og-portfolio.png?v=20261204c1">
+  <meta property="og:image" content="https://technophere.com/portfolio/assets/images/og-portfolio.png?v=20261204c2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Technophere">
@@ -509,7 +509,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@300;400;500&amp;family=IBM+Plex+Sans+JP:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261204c1">
+  <link rel="stylesheet" href="css/style.css?v=20261204c2">
 </head>
 <body>
   <a href="#main" class="skip" data-i18n="nav.skip">本文へ</a>
@@ -1029,13 +1029,45 @@
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact__inner">
         <div class="contact__head">
-          <img class="contact__avatar" src="assets/images/photo/avatar-192.webp" alt="" width="192" height="192" loading="lazy">
-          <h2 id="contact-title" class="contact__title" data-reveal data-i18n="contact.title">アプリやWebサイトの制作を受け付けています</h2>
+          <h2 id="contact-title" class="contact__title" data-i18n="contact.title">ご依頼・ご相談</h2>
+          <p class="contact__lead" data-i18n="contact.lead">用件を選ぶと、問い合わせフォームが用件を選んだ状態で開きます。送信すると、確認のメールが届きます。</p>
         </div>
-        <div class="contact__body">
-          <p class="contact__lead" data-i18n="contact.lead">掲載したプロダクトについてのご質問も、同じフォームからどうぞ。</p>
-          <a href="https://technophere.com/contact/" class="contact__button"><span data-i18n="contact.form">フォームで相談する</span></a>
-        </div>
+        <ul class="ask" role="list">
+          <li>
+            <a class="ask__link" href="https://technophere.com/contact/?menu-698=%E3%81%94%E4%BE%9D%E9%A0%BC%E3%83%BB%E6%A1%88%E4%BB%B6&amp;menu-699=%E3%82%A2%E3%83%97%E3%83%AA%E9%96%8B%E7%99%BA%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%E3%83%BB%E3%81%94%E4%BE%9D%E9%A0%BC">
+              <span class="ask__label" data-i18n="contact.app">アプリの開発を頼みたい</span>
+              <span class="ask__meta" data-i18n="contact.appMeta">iOS・Android、企画から公開まで</span>
+              <svg class="ask__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="ask__link" href="https://technophere.com/contact/?menu-698=%E3%81%94%E4%BE%9D%E9%A0%BC%E3%83%BB%E6%A1%88%E4%BB%B6&amp;menu-699=Web%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%E3%83%BB%E3%81%94%E4%BE%9D%E9%A0%BC">
+              <span class="ask__label" data-i18n="contact.web">Webサイトの制作を頼みたい</span>
+              <span class="ask__meta" data-i18n="contact.webMeta">WordPress、SEO、公開後の運営まで</span>
+              <svg class="ask__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="ask__link" href="https://technophere.com/contact/?menu-698=%E3%81%94%E4%BE%9D%E9%A0%BC%E3%83%BB%E6%A1%88%E4%BB%B6&amp;menu-699=AI%E9%96%8B%E7%99%BA%E3%82%B3%E3%83%B3%E3%82%B5%E3%83%AB%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%EF%BC%88%E4%BC%B4%E8%B5%B0%E6%94%AF%E6%8F%B4%EF%BC%89">
+              <span class="ask__label" data-i18n="contact.ai">AIを使った開発を相談したい</span>
+              <span class="ask__meta" data-i18n="contact.aiMeta">導入から伴走まで</span>
+              <svg class="ask__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="ask__link" href="https://technophere.com/contact/?menu-698=%E3%81%94%E8%A6%81%E6%9C%9B%E3%83%BB%E3%81%94%E6%84%8F%E8%A6%8B">
+              <span class="ask__label" data-i18n="contact.product">掲載しているアプリやサイトについて</span>
+              <span class="ask__meta" data-i18n="contact.productMeta">KPass、攻略Lab、テクログなど</span>
+              <svg class="ask__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="ask__link" href="https://technophere.com/contact/?menu-698=%E3%81%9D%E3%81%AE%E4%BB%96">
+              <span class="ask__label" data-i18n="contact.other">そのほか</span>
+              <svg class="ask__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
     <div class="wrap site-footer__bottom">
@@ -1047,6 +1079,6 @@
       </ul>
     </div>
   </footer>
-  <script src="js/main.js?v=20261204c1" defer></script>
+  <script src="js/main.js?v=20261204c2" defer></script>
 </body>
 </html>

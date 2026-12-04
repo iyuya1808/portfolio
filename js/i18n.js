@@ -234,9 +234,17 @@ export default {
     "filter": "Filter by type"
   },
   "contact": {
-    "title": "Taking on app and website projects",
-    "lead": "Questions about the products listed here go through the same form.",
-    "form": "Get in touch"
+    "title": "Work with me",
+    "lead": "Pick a topic and the contact form opens with it already selected. The form is in Japanese. You will get a confirmation email after sending.",
+    "app": "Build an app",
+    "appMeta": "iOS and Android, from planning to release",
+    "web": "Build a website",
+    "webMeta": "WordPress, SEO and running it after launch",
+    "ai": "Develop with AI",
+    "aiMeta": "From setup to ongoing support",
+    "product": "About a listed app or site",
+    "productMeta": "KPass, the Game Labs, the Technophere blog and more",
+    "other": "Something else"
   },
   "footer": {
     "copy": "© 2026 Yuya Itonaga / Technophere Inc."
