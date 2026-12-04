@@ -15,7 +15,7 @@
   <meta property="og:title" content="糸長優矢（Yuya Itonaga）| Portfolio">
   <meta property="og:description" content="糸長優矢（Yuya Itonaga）のポートフォリオ。株式会社Technophere代表。KPassの開発、Webサイトの運営、AIを使った開発と運営を紹介します。">
   <meta property="og:url" content="https://technophere.com/portfolio/">
-  <meta property="og:image" content="https://technophere.com/portfolio/assets/images/og-portfolio.png?v=20261204b7">
+  <meta property="og:image" content="https://technophere.com/portfolio/assets/images/og-portfolio.png?v=20261204b9">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Technophere">
@@ -51,17 +51,17 @@
     }
   }
   </script>
+  <link rel="preload" as="image" fetchpriority="high" href="assets/images/photo/hero-wide-2400.webp" imagesrcset="assets/images/photo/hero-wide-1200.webp 1200w, assets/images/photo/hero-wide-1400.webp 1400w, assets/images/photo/hero-wide-2400.webp 2400w, assets/images/photo/hero-wide-3200.webp 3200w" imagesizes="(max-width: 900px) 115vw, 100vw">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@300;400;500&amp;family=IBM+Plex+Sans+JP:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/images/photo/hero-wide-2400.webp" imagesrcset="assets/images/photo/hero-wide-1200.webp 1200w, assets/images/photo/hero-wide-2400.webp 2400w, assets/images/photo/hero-wide-3200.webp 3200w" imagesizes="(max-width: 900px) 200vw, 100vw">
-  <link rel="stylesheet" href="css/style.css?v=20261204b7">
+  <link rel="stylesheet" href="css/style.css?v=20261204b9">
 </head>
 <body>
   <a href="#main" class="skip" data-i18n="nav.skip">本文へ</a>
   <header class="site-header">
     <div class="site-header__inner">
-      <a href="#cover" class="site-name" lang="en"><img src="assets/images/photo/avatar.png" alt="" width="240" height="240">Yuya Itonaga</a>
+      <a href="#cover" class="site-name" lang="en"><img src="assets/images/photo/avatar-192.webp" alt="" width="192" height="192">Yuya Itonaga</a>
       <nav class="site-nav" aria-label="メインナビゲーション" data-i18n-aria="nav.label">
         <a href="#works" data-i18n="nav.works">アプリ開発</a>
         <a href="#media" data-i18n="nav.media">Web運営</a>
@@ -77,7 +77,7 @@
   <main id="main" tabindex="-1">
     <section class="cover" id="cover" aria-labelledby="cover-title">
       <figure class="cover__photo">
-        <img src="assets/images/photo/hero-wide-2400.webp" srcset="assets/images/photo/hero-wide-1200.webp 1200w, assets/images/photo/hero-wide-2400.webp 2400w, assets/images/photo/hero-wide-3200.webp 3200w" sizes="(max-width: 900px) 200vw, 100vw" alt="" width="2400" height="1350" fetchpriority="high">
+        <img src="assets/images/photo/hero-wide-2400.webp" srcset="assets/images/photo/hero-wide-1200.webp 1200w, assets/images/photo/hero-wide-1400.webp 1400w, assets/images/photo/hero-wide-2400.webp 2400w, assets/images/photo/hero-wide-3200.webp 3200w" sizes="(max-width: 900px) 115vw, 100vw" alt="" width="2400" height="1350" fetchpriority="high">
         <figcaption data-i18n="cover.location">慶應義塾大学 矢上キャンパス</figcaption>
       </figure>
       <div class="cover__text">
@@ -127,9 +127,9 @@
             <a href="https://app.technophere.com/kpass/" class="text-link" data-i18n="works.kpass.link">KPassの公式ページ</a>
           </div>
           <div class="feature__stage" aria-hidden="true">
-            <img src="assets/images/works/kpass-store-overview.webp" srcset="assets/images/works/kpass-store-overview.webp 600w, assets/images/works/kpass-store-overview-900.webp 900w" sizes="(max-width: 900px) 30vw, 250px" alt="" width="600" height="1304" loading="lazy">
-            <img src="assets/images/works/kpass-store-map3d.webp" srcset="assets/images/works/kpass-store-map3d.webp 600w, assets/images/works/kpass-store-map3d-900.webp 900w" sizes="(max-width: 900px) 30vw, 250px" alt="" width="600" height="1304" loading="lazy">
-            <img src="assets/images/works/kpass-store-assignments.webp" srcset="assets/images/works/kpass-store-assignments.webp 600w, assets/images/works/kpass-store-assignments-900.webp 900w" sizes="(max-width: 900px) 30vw, 250px" alt="" width="600" height="1304" loading="lazy">
+            <img src="assets/images/works/kpass-store-overview.webp" srcset="assets/images/works/kpass-store-overview.webp 600w, assets/images/works/kpass-store-overview-900.webp 900w" sizes="(max-width: 900px) 30vw, 250px" alt="" width="600" height="1304" loading="lazy" fetchpriority="low" decoding="async">
+            <img src="assets/images/works/kpass-store-map3d.webp" srcset="assets/images/works/kpass-store-map3d.webp 600w, assets/images/works/kpass-store-map3d-900.webp 900w" sizes="(max-width: 900px) 30vw, 250px" alt="" width="600" height="1304" loading="lazy" fetchpriority="low" decoding="async">
+            <img src="assets/images/works/kpass-store-assignments.webp" srcset="assets/images/works/kpass-store-assignments.webp 600w, assets/images/works/kpass-store-assignments-900.webp 900w" sizes="(max-width: 900px) 30vw, 250px" alt="" width="600" height="1304" loading="lazy" fetchpriority="low" decoding="async">
           </div>
         </article>
 
@@ -574,7 +574,7 @@
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact__inner">
         <div class="contact__head">
-          <img class="contact__avatar" src="assets/images/photo/avatar.png" alt="" width="240" height="240" loading="lazy">
+          <img class="contact__avatar" src="assets/images/photo/avatar-192.webp" alt="" width="192" height="192" loading="lazy">
           <h2 id="contact-title" class="contact__title" data-reveal data-i18n="contact.title">お問い合わせ</h2>
         </div>
         <div class="contact__body">
@@ -592,6 +592,6 @@
       </ul>
     </div>
   </footer>
-  <script src="js/main.js?v=20261204b7" defer></script>
+  <script src="js/main.js?v=20261204b9" defer></script>
 </body>
 </html>
