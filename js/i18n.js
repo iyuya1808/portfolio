@@ -22,13 +22,13 @@ export default {
     now: 'Third-year, Department of System Design Engineering, Keio University'
   },
   "meta": {
-    "description": "Portfolio of Yuya Itonaga, founder of Technophere Inc. Projects include KPass, website operations and Technophere’s AI team."
+    "description": "Portfolio of Yuya Itonaga, founder of Technophere Inc. Projects include KPass, website operations and AI-driven development and operations."
   },
   "nav": {
     "works": "Apps",
     "index": "Index",
     "media": "Websites",
-    "ai": "AI team",
+    "ai": "AI",
     "story": "About",
     "contact": "Contact",
     "label": "Main navigation",
@@ -193,8 +193,8 @@ export default {
     "campusDescription": "Campus facilities, directions and information for student life."
   },
   "ai": {
-    "title": "AI team",
-    "intro": "At Technophere, we use AI to build our apps and websites and run them day to day. It speeds up research, prototyping and repetitive work so we can spend more time improving our products.",
+    "title": "How I use AI",
+    "intro": "I use AI every day, for building and for running things. I run several tools at once, each chosen for the job, and I check the results myself.",
     "development": {
       "title": "Development",
       "detail": "We use AI to refine requirements, prototype interfaces, write code and create tests. We choose tools for each task so we can try improvements sooner."
