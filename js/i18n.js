@@ -58,8 +58,8 @@ export default {
     "kpass": {
       "screen0": "KPass home screen showing today’s classes and assignment checklist",
       "screen1": "KPass assignment checklist sorted by deadline",
-      "result": "5,700+ registered users as of November 2026",
-      "about": "KPass helps Keio University students manage timetables and assignments and find classrooms. On iPhone, it can import timetables and assignments from K-LMS.",
+      "result": "5,700+ registered users, about one in five undergraduates (November 2026)",
+      "about": "A campus app for Keio University students. It manages timetables and, through the university’s official systems, assignments.",
       "role": "Product planning, interface design, iOS and Android development, operations",
       "link": "KPass product page"
     },
@@ -114,6 +114,7 @@ export default {
   },
   "media": {
     "title": "Website operations",
+    "unit": "page views",
     "lead": "I operate dozens of websites on games, technology and university life. Game Labs publishes game-specific guides, databases and tools for comparing stats.",
     "hub": "Visit the Game Labs hub",
     "total": "Total page views",
@@ -223,6 +224,7 @@ export default {
     "tools": "Technologies I use"
   },
   "index": {
+    "lead": "Apps I have built, websites I run and tools I have published. Filter them by type.",
     "all": "All",
     "filter": "Filter by type"
   },

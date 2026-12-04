@@ -10,7 +10,8 @@ function replaceField(html, field, value) {
 export function updatePvMarkup(html, { startDate, endDate, total, monthly }) {
   const number = (n) => n.toLocaleString('en-US');
   const million = 1_000_000;
-  const displayTotal = total < million ? number(total) : `${number(Math.floor(total / million) * million)}+`;
+  // Shown as a round figure in man (10,000): 20,345,678 → 2,000万. The English build turns it into 20M+.
+  const displayTotal = total < million ? number(total) : `${number(Math.floor(total / million) * 100)}万`;
   const months = Object.entries(monthly).sort(([a], [b]) => a.localeCompare(b));
   const [peakMonth, peak] = months.reduce((best, row) => row[1] > best[1] ? row : best);
   const yearMonth = (key) => `${key.slice(0, 4)}-${key.slice(4)}`;

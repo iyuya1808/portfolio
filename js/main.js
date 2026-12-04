@@ -19,7 +19,7 @@ if (filter && entries.length) {
   filter.hidden = false;
 }
 
-const total = document.querySelector('.chart__number');
+const total = document.querySelector('[data-pv="total"]');
 if (total && !reduced && 'IntersectionObserver' in window) {
   const text = total.textContent;
   const target = Number(text.replace(/[^\d]/g, ''));

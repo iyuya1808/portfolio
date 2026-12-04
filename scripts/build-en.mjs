@@ -36,6 +36,13 @@ for (const [attribute, apply] of variants) {
   }
 }
 
+// The PV total is written in man (万) for Japanese readers: 2,000万 → 20M+.
+{
+  const total = doc.querySelector('[data-pv="total"]');
+  const man = total.textContent.match(/^([\d,]+)万$/);
+  if (man) total.textContent = `${Number(man[1].replace(/,/g, '')) / 100}M+`;
+}
+
 doc.documentElement.lang = 'en';
 doc.title = 'Yuya Itonaga | Portfolio';
 for (const [selector, attribute, value] of [

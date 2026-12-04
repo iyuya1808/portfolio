@@ -15,7 +15,7 @@
   <meta property="og:title" content="糸長優矢（Yuya Itonaga）| Portfolio">
   <meta property="og:description" content="糸長優矢（Yuya Itonaga）のポートフォリオ。株式会社Technophere代表。KPassの開発、Webサイトの運営、AIを使った開発と運営を紹介します。">
   <meta property="og:url" content="https://technophere.com/portfolio/">
-  <meta property="og:image" content="https://technophere.com/portfolio/assets/images/og-portfolio.png?v=20261204v">
+  <meta property="og:image" content="https://technophere.com/portfolio/assets/images/og-portfolio.png?v=20261204w">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Technophere">
@@ -55,7 +55,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@300;400;500&amp;family=IBM+Plex+Sans+JP:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/images/photo/hero-wide-2400.webp" imagesrcset="assets/images/photo/hero-wide-1200.webp 1200w, assets/images/photo/hero-wide-2400.webp 2400w" imagesizes="100vw">
-  <link rel="stylesheet" href="css/style.css?v=20261204v">
+  <link rel="stylesheet" href="css/style.css?v=20261204w">
 </head>
 <body>
   <a href="#main" class="skip" data-i18n="nav.skip">本文へ</a>
@@ -113,8 +113,8 @@
                 <p class="feature__meta">iOS / Android, <time datetime="2025-12">2025.12</time></p>
               </div>
             </div>
-            <p class="feature__about" data-i18n="works.kpass.about">慶應義塾大学の学生向けに、時間割と課題の管理、教室検索ができるアプリを開発しました。iPhoneではK-LMSから時間割と課題を取り込めます。</p>
-            <p class="feature__result" data-i18n="works.kpass.result">登録5,700名以上（2026年11月時点）</p>
+            <p class="feature__about" data-i18n="works.kpass.about">慶應義塾大学の学生向けに、時間割の管理や、公式システムと連携した課題の管理などができるキャンパスアプリを開発しました。</p>
+            <p class="feature__result" data-i18n="works.kpass.result">登録5,700名以上（学部生の約5人に1人、2026年11月時点）</p>
             <dl class="facts">
               <div>
                 <dt data-i18n="works.role">担当</dt>
@@ -122,7 +122,7 @@
               </div>
               <div>
                 <dt data-i18n="works.stack">使用技術</dt>
-                <dd lang="en">SwiftUI, Kotlin Multiplatform, Firebase</dd>
+                <dd lang="en">SwiftUI, Kotlin Multiplatform, Firebase, Cloudflare</dd>
               </div>
             </dl>
             <a href="https://app.technophere.com/kpass/" class="text-link" data-i18n="works.kpass.link">KPassの公式ページ</a>
@@ -133,13 +133,6 @@
             <img src="assets/images/works/kpass-store-assignments.webp" alt="" width="600" height="1304" loading="lazy">
           </div>
         </article>
-        <ul class="screens" aria-hidden="true">
-          <li><img src="assets/images/works/kpass-store-rooms.webp" alt="" width="600" height="1304" loading="lazy"></li>
-          <li><img src="assets/images/works/kpass-store-dining.webp" alt="" width="600" height="1304" loading="lazy"></li>
-          <li><img src="assets/images/works/kpass-store-circles.webp" alt="" width="600" height="1304" loading="lazy"></li>
-          <li><img src="assets/images/works/kpass-store-bus.webp" alt="" width="600" height="1304" loading="lazy"></li>
-          <li><img src="assets/images/works/kpass-store-zemi.webp" alt="" width="600" height="1304" loading="lazy"></li>
-        </ul>
 
       </div>
     </section>
@@ -154,7 +147,7 @@
         <figure class="chart" aria-labelledby="chart-title">
           <figcaption class="chart__head" id="chart-title">
             <span class="chart__label" data-i18n="media.total">累計ページビュー</span>
-            <strong class="chart__number" data-pv="total">20,000,000+</strong>
+            <strong class="chart__number"><span data-pv="total">2,000万</span><small class="chart__unit" data-i18n="media.unit">PV突破</small></strong>
             <span class="chart__period"><span data-pv="start">2023-08-01</span> – <span data-pv="end">2026-11-29</span></span>
           </figcaption>
           <div class="chart__plot" data-reveal>
@@ -201,6 +194,7 @@
       <div class="wrap">
         <div class="section__head">
           <h2 class="section__title" id="index-title" data-reveal data-i18n="cover.index">制作・運営</h2>
+          <p class="section__lead" data-i18n="index.lead">これまでに作ったアプリ、運営しているWebサイト、公開しているツールの一覧です。種類で絞り込めます。</p>
           <div class="filter" role="group" aria-label="種類で絞り込む" data-i18n-aria="index.filter" hidden>
             <button type="button" data-filter="all" aria-pressed="true"><span data-i18n="index.all">すべて</span><span class="filter__n"></span></button>
             <button type="button" data-filter="app" aria-pressed="false"><span data-i18n="cover.countApps">アプリ</span><span class="filter__n"></span></button>
@@ -558,6 +552,6 @@
       </ul>
     </div>
   </footer>
-  <script src="js/main.js?v=20261204v" defer></script>
+  <script src="js/main.js?v=20261204w" defer></script>
 </body>
 </html>
