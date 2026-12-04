@@ -219,6 +219,7 @@ export default {
     "title": "About",
     "photo": "Yuya Itonaga at the Keio Yagami Campus lounge",
     "bio": "I began writing game guides in 2021 and started Technophere in 2023, in my last year of high school. I incorporated in October 2026 and now build apps and run online media.",
+    "activity": "Activities",
     "mentor": "At Life is Tech!, I mentor teens in iPhone development and help working adults bring digital tools into their work.",
     "timeline": "Career timeline",
     "tools": "Technologies I use"
