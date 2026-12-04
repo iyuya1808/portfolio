@@ -380,14 +380,44 @@ main:focus { outline: none; }
 @keyframes fade { from { opacity: 0; transform: translateY(8px); } }
 @keyframes settle { from { opacity: 0; transform: scale(1.06); } }
 
-/* Scroll-linked motion only where the browser supports it; otherwise everything stays at rest. */
+/* Scroll-linked motion only where the browser supports it; otherwise everything stays at rest.
+   Everything here is driven by scroll position alone (no JS) and only moves opacity, translate and scale. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    [data-reveal] { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    /* Titles, leads and blocks drift up softly as they enter; leads land a moment after their title. */
+    [data-reveal], .usage, .toolset, .uses > div, .profile, .contact__inner {
+      animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 55%;
+    }
+    .section__lead, .story__bio { animation: reveal linear both; animation-timeline: view(); animation-range: entry 15% entry 75%; }
     .chart__svg { animation: wipe linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
+
+    /* Lists arrive row by row, each item on its own position in the viewport. */
+    .entry, .icons li, .timeline__group {
+      animation: reveal-soft linear both; animation-timeline: view(); animation-range: entry 0% entry 45%;
+    }
+
+    /* KPass screens: the three phones rise at different speeds, so the stagger reads as depth. */
+    .feature__stage img { animation: lift linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    .feature__stage img:nth-child(1) { --lift: 32px; }
+    .feature__stage img:nth-child(2) { --lift: 72px; }
+    .feature__stage img:nth-child(3) { --lift: 112px; }
+
+    /* Large photos settle from a slight zoom while they come into view. */
+    .story__photo img { animation: settle-scroll linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+
+    /* Cover: as the page leaves the top, the photo zooms in a touch and the copy fades away. */
+    .cover__photo img { animation: settle 2.2s var(--ease) both, cover-zoom linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100svh; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 901px) {
+    .cover__text { animation: cover-out linear both; animation-timeline: scroll(root); animation-range: 0 70svh; }
   }
 }
 @keyframes reveal { from { opacity: 0; transform: translateY(24px); } }
+@keyframes reveal-soft { from { opacity: 0; translate: 0 14px; } }
+@keyframes lift { from { opacity: 0; translate: 0 var(--lift, 48px); } }
+@keyframes settle-scroll { from { scale: 1.08; } }
+@keyframes cover-zoom { to { scale: 1.06; } }
+@keyframes cover-out { to { opacity: 0; translate: 0 -32px; } }
 @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 
 /* Layout: tablet and phone */
