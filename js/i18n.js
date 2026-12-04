@@ -225,7 +225,7 @@ export default {
     "tools": "Technologies I use"
   },
   "index": {
-    "lead": "Apps I have built, websites I run and tools I have published. Filter them by type.",
+    "lead": "Apps I have built, websites I run and tools I have published.",
     "all": "All",
     "filter": "Filter by type"
   },

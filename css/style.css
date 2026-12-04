@@ -107,11 +107,6 @@ main:focus { outline: none; }
   text-decoration: none; transition: background-color .2s, color .2s;
 }
 .top__lang:hover { background: var(--text); color: var(--bg); }
-.progress {
-  position: absolute; left: 24px; right: 24px; bottom: 0; height: 1px;
-  background: var(--accent); transform-origin: 0 50%; transform: scaleX(0);
-  display: none;
-}
 
 /* Cover: full-bleed photo, darkened on the left for the type */
 .cover {
@@ -391,12 +386,10 @@ main:focus { outline: none; }
 /* Scroll-linked motion only where the browser supports it; otherwise everything stays at rest. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .progress { display: block; animation: grow linear both; animation-timeline: scroll(root); }
     [data-reveal] { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
     .chart__svg { animation: wipe linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
   }
 }
-@keyframes grow { to { transform: scaleX(1); } }
 @keyframes reveal { from { opacity: 0; transform: translateY(24px); } }
 @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 
