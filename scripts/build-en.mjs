@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import translations from '../js/i18n.js';
+import { buildJsonLd, jsonLdText } from './jsonld.mjs';
 
 const root = new URL('..', import.meta.url);
 const base = 'https://technophere.com/portfolio/';
@@ -18,6 +19,12 @@ const doc = dom.window.document;
     const shown = [...doc.querySelectorAll(`[data-count="${key}"]`)].map((node) => node.textContent.trim());
     if (shown.length !== 1 || shown[0] !== String(value)) throw new Error(`Cover count "${key}" shows ${shown.join(', ')} but the index lists ${value}`);
   }
+}
+
+// index.html's JSON-LD is generated from the page; a stale block (e.g. after adding a work) stops the deploy.
+{
+  const current = JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent);
+  if (JSON.stringify(current) !== JSON.stringify(buildJsonLd(doc, 'ja'))) throw new Error('index.html の JSON-LD が古いです。node scripts/jsonld.mjs を実行してください');
 }
 
 const variants = [
@@ -50,7 +57,7 @@ for (const [attribute, apply] of variants) {
 }
 
 doc.documentElement.lang = 'en';
-doc.title = 'Yuya Itonaga | Portfolio';
+doc.title = 'Yuya Itonaga | Founder of Technophere Inc. and developer of KPass';
 for (const [selector, attribute, value] of [
   ['meta[name="description"]', 'content', translations.meta.description],
   ['meta[property="og:title"]', 'content', doc.title],
@@ -59,22 +66,12 @@ for (const [selector, attribute, value] of [
   ['meta[property="og:url"]', 'content', `${base}en/`],
   ['meta[property="og:locale"]', 'content', 'en_US'],
   ['meta[property="og:locale:alternate"]', 'content', 'ja_JP'],
+  ['meta[name="author"]', 'content', 'Yuya Itonaga'],
 ]) {
   doc.querySelector(selector).setAttribute(attribute, value);
 }
 
-const profile = doc.querySelector('script[type="application/ld+json"]');
-const data = JSON.parse(profile.textContent);
-Object.assign(data, { url: `${base}en/`, name: doc.title, inLanguage: 'en' });
-Object.assign(data.mainEntity, {
-  name: 'Yuya Itonaga',
-  alternateName: '糸長優矢',
-  jobTitle: 'Founder',
-  knowsAbout: ['iOS app development', 'Flutter', 'WordPress', 'SEO', 'AI-assisted development'],
-});
-data.mainEntity.worksFor.name = 'Technophere Inc.';
-data.mainEntity.affiliation.name = 'Keio University';
-profile.textContent = `\n  ${JSON.stringify(data, null, 2).replace(/\n/g, '\n  ')}\n  `;
+doc.querySelector('script[type="application/ld+json"]').textContent = jsonLdText(buildJsonLd(doc, 'en'));
 
 const toggle = doc.querySelector('.top__lang');
 toggle.setAttribute('href', '../');

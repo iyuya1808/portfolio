@@ -10,7 +10,11 @@
 - テクログのカード画像は会社サイトの公式素材、慶應キャンパスガイドの写真はガイドの三田キャンパス紹介から使う。
 - 攻略Labは公開中の各ゲームのサイトへ直接リンクし、開設日の古い順に並べる。同日の並びと公式アイコンは XServerSites の攻略Labカタログ・会社サイトの `image/lab-icons/` に合わせる。
 - プロフィールは矢上キャンパスの IMG_4809 を全幅に敷き（`photo/profile-wide-{1200,2400,3200}.webp`、手元が入らない高さで切り出し）、左を暗くして見出しと大きめの紹介文を重ねる。その下に左に担当・技術、右に年表。共有画像は `.github/og-source.html` を1200×630で撮影して `assets/images/og-portfolio.png` に保存する。CSS・共有画像更新時は対応するURLの `?v=` も更新する。
-- canonical、hreflang、`sitemap.xml` は日英の既存URLを使う。JSON-LDは ProfilePage → Person。会社のXアカウントは Organization の sameAs に置く。
+- canonical、hreflang、`sitemap.xml` は日英の既存URLを使う。会社のXアカウントは Organization の sameAs に置く。
+- JSON-LD は `scripts/jsonld.mjs` が作る（ProfilePage・Person・Organization・制作一覧の ItemList の @graph）。制作一覧（#products）・タイトル・style.css の `?v=` を変えたら `node scripts/jsonld.mjs` を実行する。古いままだと `build-en.mjs` が止まり、デプロイが失敗する。英語版は同じ関数で作る。`dateModified` は `?v=` の日付。
+- Person の `@id` は `https://technophere.com/portfolio/#person`、勤務先は会社サイトの `https://technophere.com/#organization`。会社サイト（XServerSites の `sites/www` の functions.php）の Organization の founder も同じ `@id` を指している（2026-12-04）。
+- 件数（サービス数・登録者数・PV）はタイトル・説明文・JSON-LD の文に書かない（ItemList の numberOfItems は一覧から自動で数える）。
+- AI の学習用クローラーの拒否は technophere.com 全体の robots.txt（会社サイト）で決まる。検索エンジンと AI 検索（OAI-SearchBot・PerplexityBot・Claude-SearchBot など）は止めていない。llms.txt はドメイン直下（会社サイト）でしか意味がなく、置いていない。
 
 ## 配色と動き
 
