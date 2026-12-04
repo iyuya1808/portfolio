@@ -115,6 +115,8 @@ export default {
   "media": {
     "title": "Website operations",
     "unit": "page views",
+    "spanBefore": "Reached in ",
+    "spanAfter": " since founding Technophere in August 2023",
     "lead": "I operate dozens of websites on games, technology and university life. Game Labs publishes game-specific guides, databases and tools for comparing stats.",
     "hub": "Visit the Game Labs hub",
     "total": "Total page views",

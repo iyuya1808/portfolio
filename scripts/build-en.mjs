@@ -41,6 +41,12 @@ for (const [attribute, apply] of variants) {
   const total = doc.querySelector('[data-pv="total"]');
   const man = total.textContent.match(/^([\d,]+)万$/);
   if (man) total.textContent = `${Number(man[1].replace(/,/g, '')) / 100}M+`;
+  const span = doc.querySelector('[data-pv="span"]');
+  const ym = span.textContent.match(/^(\d+)年(?:(\d+)か月)?$/);
+  if (ym) {
+    const unit = (n, word) => `${n} ${word}${n === '1' ? '' : 's'}`;
+    span.textContent = [unit(ym[1], 'year'), ym[2] && unit(ym[2], 'month')].filter(Boolean).join(' ');
+  }
 }
 
 doc.documentElement.lang = 'en';

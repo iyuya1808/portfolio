@@ -23,6 +23,7 @@ test('a later month replaces the date, totals, peak and chart without duplicatin
   const value = (field) => dom.window.document.querySelector(`[data-pv="${field}"]`).textContent;
   assert.equal(value('total'), '2,100万');
   assert.equal(value('start'), '2023-08-01');
+  assert.equal(value('span'), '3年5か月');
   assert.equal(value('end'), '2026-12-31');
   assert.equal(value('peak'), '1,500,001');
   assert.equal(value('peak-month'), '2026-12');

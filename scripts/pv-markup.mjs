@@ -28,7 +28,14 @@ export function updatePvMarkup(html, { startDate, endDate, total, monthly }) {
     ? `<span style="--x:${(index / denominator * 100).toFixed(1)}%">${month.slice(0, 4)}</span>`
     : '').join('');
 
+  // Months from the first to the last month counted, both included: 2023-08 to 2026-11 → 3年4か月.
+  const [sy, sm] = startDate.split('-').map(Number);
+  const [ey, em] = endDate.split('-').map(Number);
+  const spanMonths = (ey - sy) * 12 + (em - sm) + 1;
+  const span = `${Math.floor(spanMonths / 12)}年${spanMonths % 12 ? `${spanMonths % 12}か月` : ''}`;
+
   for (const [field, value] of Object.entries({
+    span,
     total: displayTotal, start: startDate, end: endDate,
     peak: number(peak), 'peak-month': yearMonth(peakMonth), years,
   })) {
