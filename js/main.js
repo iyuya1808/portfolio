@@ -1,17 +1,22 @@
-// Scroll reveals run on CSS scroll timelines. This file only adds the fallback
-// for browsers without them and counts up the page-view total once it is visible.
+// Scroll motion lives in CSS (animation-timeline). Browsers without it simply show
+// everything at rest. This file filters the index and counts up the page-view total.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const timelines = CSS.supports?.('animation-timeline: view()');
 
-if (!reduced && !timelines && 'IntersectionObserver' in window) {
-  const io = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('is-in');
-      io.unobserve(entry.target);
-    }
-  }, { rootMargin: '0px 0px -12% 0px' });
-  for (const el of document.querySelectorAll('.reveal-title, .media-card__frame, .story__frame, .chart__plot')) io.observe(el);
+// Index filter: buttons stay hidden without JS, so the full list is always readable.
+const filter = document.querySelector('.filter');
+const entries = [...document.querySelectorAll('.index [data-kind]')];
+if (filter && entries.length) {
+  const buttons = [...filter.querySelectorAll('button')];
+  for (const button of buttons) {
+    const kind = button.dataset.filter;
+    const matches = (entry) => kind === 'all' || entry.dataset.kind === kind;
+    button.querySelector('.filter__n').textContent = entries.filter(matches).length;
+    button.addEventListener('click', () => {
+      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+      for (const entry of entries) entry.hidden = !matches(entry);
+    });
+  }
+  filter.hidden = false;
 }
 
 const total = document.querySelector('.chart__number');

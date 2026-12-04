@@ -26,6 +26,7 @@ export default {
   },
   "nav": {
     "works": "Apps",
+    "index": "Index",
     "media": "Websites",
     "ai": "AI team",
     "story": "About",
@@ -45,8 +46,7 @@ export default {
     "index": "Projects and operations",
     "location": "Keio University, Yagami Campus",
     "kpass": "Timetable and assignment management for Keio students",
-    "web": "Game Labs, the Technophere blog and other publications",
-    "clouds": "Cloud motion"
+    "web": "Game Labs, the Technophere blog and other publications"
   },
   "disclosure": {
     "list": "View list",
@@ -64,7 +64,8 @@ export default {
       "link": "KPass product page"
     },
     "role": "My role",
-    "stack": "Built with"
+    "stack": "Built with",
+    "more": "More apps"
   },
   "products": {
     "title": "More apps and Mac tools",
@@ -220,6 +221,10 @@ export default {
     "mentor": "At Life is Tech!, I mentor teens in iPhone development and help working adults bring digital tools into their work.",
     "timeline": "Career timeline",
     "tools": "Technologies I use"
+  },
+  "index": {
+    "all": "All",
+    "filter": "Filter by type"
   },
   "contact": {
     "title": "Contact",

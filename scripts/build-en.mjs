@@ -8,17 +8,15 @@ const base = 'https://technophere.com/portfolio/';
 const dom = new JSDOM(readFileSync(new URL('index.html', root), 'utf8'));
 const doc = dom.window.document;
 
-// The cover counts must match the lists further down the page.
+// The cover counts must match the index (#products), where every service has one row.
 {
-  const n = (selector) => doc.querySelectorAll(selector).length;
-  const groups = doc.querySelectorAll('#products .product-group');
-  const apps = n('article.work') + groups[0].querySelectorAll('.product').length;
-  const tools = groups[1].querySelectorAll('.product').length + n('#media .disclosure .product');
-  const sites = n('.lab') + n('.media-card');
-  const expected = { apps, tools, sites, total: apps + tools + sites };
+  const n = (kind) => doc.querySelectorAll(`#products .index [data-kind="${kind}"]`).length;
+  const expected = { apps: n('app'), sites: n('site'), tools: n('tool') };
+  expected.total = expected.apps + expected.sites + expected.tools;
+  if (doc.querySelectorAll('#products .index > li').length !== expected.total) throw new Error('Every index row needs data-kind="app|site|tool"');
   for (const [key, value] of Object.entries(expected)) {
-    const shown = doc.querySelector(`[data-count="${key}"]`)?.textContent.trim();
-    if (shown !== String(value)) throw new Error(`Cover count "${key}" shows ${shown} but the page lists ${value}`);
+    const shown = [...doc.querySelectorAll(`[data-count="${key}"]`)].map((node) => node.textContent.trim());
+    if (shown.length !== 1 || shown[0] !== String(value)) throw new Error(`Cover count "${key}" shows ${shown.join(', ')} but the index lists ${value}`);
   }
 }
 
@@ -78,9 +76,11 @@ for (const [selector, attribute] of [['[src]', 'src'], ['link[href]', 'href']]) 
     element.setAttribute(attribute, relativeToEnglish(element.getAttribute(attribute)));
   }
 }
-for (const element of doc.querySelectorAll('[srcset]')) {
-  const candidates = element.getAttribute('srcset').split(',').map((src) => relativeToEnglish(src.trim()));
-  element.setAttribute('srcset', candidates.join(', '));
+for (const attribute of ['srcset', 'imagesrcset']) {
+  for (const element of doc.querySelectorAll(`[${attribute}]`)) {
+    const candidates = element.getAttribute(attribute).split(',').map((src) => relativeToEnglish(src.trim()));
+    element.setAttribute(attribute, candidates.join(', '));
+  }
 }
 
 const html = dom.serialize();
