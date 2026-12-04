@@ -15,7 +15,7 @@
   <meta property="og:title" content="糸長優矢（Yuya Itonaga）| Portfolio">
   <meta property="og:description" content="糸長優矢（Yuya Itonaga）のポートフォリオ。株式会社Technophere代表。KPassの開発、Webサイトの運営、Technophereで働くAI社員を紹介します。">
   <meta property="og:url" content="https://technophere.com/portfolio/">
-  <meta property="og:image" content="https://technophere.com/portfolio/assets/images/og-portfolio.png?v=20261204r">
+  <meta property="og:image" content="https://technophere.com/portfolio/assets/images/og-portfolio.png?v=20261204s">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Technophere">
@@ -54,14 +54,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@300;400;500&amp;family=IBM+Plex+Sans+JP:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/images/photo/keys-1600.webp" imagesrcset="assets/images/photo/keys-800.webp 800w, assets/images/photo/keys-1600.webp 1600w" imagesizes="(max-width: 900px) 100vw, 58vw">
-  <link rel="stylesheet" href="css/style.css?v=20261204r">
+  <link rel="preload" as="image" href="assets/images/photo/portrait-1400.webp" imagesrcset="assets/images/photo/portrait-800.webp 800w, assets/images/photo/portrait-1400.webp 1400w" imagesizes="(max-width: 900px) 100vw, 46vw">
+  <link rel="stylesheet" href="css/style.css?v=20261204s">
 </head>
 <body>
   <a href="#main" class="skip" data-i18n="nav.skip">本文へ</a>
   <header class="site-header">
     <div class="site-header__inner">
-      <a href="#cover" class="site-name" lang="en">Yuya Itonaga</a>
+      <a href="#cover" class="site-name" lang="en"><img src="assets/images/photo/avatar-240.webp" alt="" width="240" height="240">Yuya Itonaga</a>
       <nav class="site-nav" aria-label="メインナビゲーション" data-i18n-aria="nav.label">
         <a href="#works" data-i18n="nav.works">アプリ開発</a>
         <a href="#media" data-i18n="nav.media">Web運営</a>
@@ -90,10 +90,20 @@
           <div><dt data-i18n="cover.countTools">ツール</dt><dd data-count="tools">7</dd></div>
         </dl>
       </div>
-      <figure class="cover__photo" aria-hidden="true">
-        <img src="assets/images/photo/keys-1600.webp" srcset="assets/images/photo/keys-800.webp 800w, assets/images/photo/keys-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 58vw" alt="" width="1600" height="900" fetchpriority="high">
+      <figure class="cover__photo">
+        <img src="assets/images/photo/portrait-1400.webp" srcset="assets/images/photo/portrait-800.webp 800w, assets/images/photo/portrait-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 46vw" alt="" width="1400" height="1640" fetchpriority="high">
+        <figcaption data-i18n="cover.location">慶應義塾大学 矢上キャンパス</figcaption>
       </figure>
     </section>
+
+    <div class="band" aria-hidden="true">
+      <div class="band__track">
+        <img src="assets/images/photo/keys-800.webp" alt="" width="800" height="450" loading="lazy">
+        <img src="assets/images/photo/innovation-800.webp" alt="" width="800" height="592" loading="lazy">
+        <img src="assets/images/photo/smile-800.webp" alt="" width="800" height="728" loading="lazy">
+        <img src="assets/images/photo/doorway-800.webp" alt="" width="800" height="450" loading="lazy">
+      </div>
+    </div>
 
     <section class="section" id="works" aria-labelledby="works-title">
       <div class="wrap">
@@ -578,7 +588,7 @@
         </div>
         <div class="story">
           <figure class="story__photo">
-            <img src="assets/images/photo/lab-1600.webp" alt="矢上キャンパスのラウンジに座る糸長優矢" width="1600" height="1345" loading="lazy" data-i18n-alt="story.photo" srcset="assets/images/photo/lab-800.webp 800w, assets/images/photo/lab-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 40vw">
+            <img src="assets/images/photo/lab-1600.webp" alt="矢上キャンパスのラウンジに座る糸長優矢" width="1600" height="1080" loading="lazy" data-i18n-alt="story.photo" srcset="assets/images/photo/lab-800.webp 800w, assets/images/photo/lab-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 40vw">
             <figcaption data-i18n="cover.location">慶應義塾大学 矢上キャンパス</figcaption>
           </figure>
           <div class="story__copy">
@@ -618,6 +628,7 @@
   <footer class="site-footer">
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact__inner">
+        <img class="contact__avatar" src="assets/images/photo/avatar-240.webp" alt="" width="240" height="240" loading="lazy">
         <h2 id="contact-title" class="contact__title" data-reveal data-i18n="contact.title">お問い合わせ</h2>
         <p class="contact__lead" data-i18n="contact.lead">アプリやWebサイトの制作、掲載したプロダクトに関するご相談を受け付けています。</p>
         <a href="https://technophere.com/contact/" class="contact__button"><span data-i18n="contact.form">お問い合わせフォーム</span></a>
@@ -632,6 +643,6 @@
       </ul>
     </div>
   </footer>
-  <script src="js/main.js?v=20261204r" defer></script>
+  <script src="js/main.js?v=20261204s" defer></script>
 </body>
 </html>
