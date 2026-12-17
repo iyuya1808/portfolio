@@ -94,9 +94,6 @@ export default {
       "runroster": {
         "desc": "Reserve simulators and emulators and see which devices are in use."
       },
-      "vibeup": {
-        "desc": "A website for finding independently built apps and supporting their makers."
-      },
       "mimishare": {
         "desc": "A day rental service for theme park headbands. I built booking and checkout."
       },
