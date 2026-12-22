@@ -59,7 +59,7 @@ export default {
     "kpass": {
       "screen0": "KPass home screen showing today’s classes and assignment checklist",
       "screen1": "KPass assignment checklist sorted by deadline",
-      "result": "5,700+ registered users, about one in five undergraduates (November 2026)",
+      "result": "5,800+ registered users, about one in five undergraduates (December 2026)",
       "about": "A campus app for Keio University students. It manages timetables and, through the university’s official systems, assignments.",
       "role": "Product planning, interface design, iOS and Android development, operations",
       "link": "KPass product page"
